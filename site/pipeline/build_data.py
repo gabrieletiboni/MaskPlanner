@@ -6,9 +6,11 @@ expert paths, take the ones whose bounding boxes are most different from one ano
 """
 import os, json, glob, shutil
 import numpy as np
-from export import export, OUT, PHD, WORK
+from export import export, OUT, PHD, PRED_DIR, WORK
 PER_CAT = 8
-STORY = ("windows-v2", "888_wr1fr_1")   # object used by the guided walkthrough
+STORY = ("windows-v2", "774_wr1fr_1")   # object used by the guided walkthrough: the window of the paper's qualitative figures
+# always shown first: the paper's qualitative window and the window painted on the real robot
+PINNED = {"windows-v2": ["774_wr1fr_1", "101_wr1fr_1"]}
 CATS = [
     ("cuboids-v2", "Cuboids", "Boxes with raster-like paths on every face.", 1000),
     ("windows-v2", "Windows", "Frames with a varying number of shorter paths.", 1000),
@@ -39,8 +41,9 @@ if __name__ == "__main__":
                 cd = (cKDTree(g).query(a)[0].mean() + cKDTree(a).query(g)[0].mean()) / 2
                 rows.append(dict(name=n, cd=float(cd), ext=[float(x) for x in g.max(0) - g.min(0)]))
         else:
-            rows = json.load(open(os.path.join(WORK, "pred", f"{cat}_stats.json")))
-        names = pick(rows, PER_CAT)
+            rows = json.load(open(os.path.join(WORK, PRED_DIR.get(cat, "pred"), f"{cat}_stats.json")))
+        pinned = PINNED.get(cat, [])
+        names = pinned + [n for n in pick([r for r in rows if r["name"] not in pinned], PER_CAT) if n not in pinned][: PER_CAT - len(pinned)]
         shutil.rmtree(os.path.join(OUT, cat), ignore_errors=True)
         samples = []
         for n in names:

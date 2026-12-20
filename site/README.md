@@ -40,16 +40,20 @@ The files in `public/data/` are committed, so this is only needed to change the 
 ```bash
 uv run python extract.py cuboids-v2          # per category: keeps only the test-split files
 uv run python infer.py cuboids-v2            # per category: runs the model, stores every intermediate output
-uv run python stats.py cuboids-v2 windows-v2 shelves-v2
+uv run python from_run.py work/runs/WM4RT-S82 windows-v2 1014.656   # paper run: saved outputs, 1014.656 mm per unit
+uv run python stats.py cuboids-v2 shelves-v2 && MASKPLANNER_PRED=pred_official uv run python stats.py windows-v2
 uv run python build_data.py                  # picks the gallery objects and writes ../public/data
 cd .. && npm run dev & node scripts/thumbs.mjs
 ```
 
 What the page shows, and how it was chosen:
 
-- Cuboids, windows and shelves: raw outputs of the joint checkpoint on test objects (segments, masks, mask
-  confidences) and the standard postprocessing. For each category, eight objects are picked automatically to
-  cover different shapes, among the 80% of test objects closest to the expert paths.
+- Windows: the raw test outputs saved by the windows model used for the paper's figures (run `WM4RT-S82`:
+  segments, masks, mask confidences), with the standard postprocessing run again by `from_run.py`. The first
+  object is the window of the paper's qualitative figures, the second the window painted on the real robot.
+- Cuboids and shelves: raw outputs of the joint checkpoint (`EBW7Q-S42`) on test objects, same postprocessing.
+- For each category, the remaining objects are picked automatically to cover different shapes, among the 80%
+  of test objects closest to the expert paths.
 - Containers: final paths only, from the container-only model evaluated in the paper.
 - The paint animation marks surface within reach of the spray cone. It is an illustration, not the paint
   simulator used for the coverage numbers in the paper.

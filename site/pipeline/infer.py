@@ -5,7 +5,7 @@ usage: uv run python infer.py <category> [max_samples]
 """
 import sys, os, glob, json, time, pickle
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORK = os.environ.get("MASKPLANNER_WORK", os.path.join(HERE, "work"))   # holds code/, zenodo/, pred/
+WORK = os.environ.get("MASKPLANNER_WORK", os.path.join(HERE, "work"))   # holds code/, zenodo/, pred/, runs/
 sys.path.insert(0, os.path.join(HERE, "stubs")); sys.path.insert(0, os.path.join(WORK, "code"))
 os.chdir(os.path.join(WORK, "code"))
 import numpy as np, torch, functools
@@ -15,11 +15,14 @@ from utils.config import load_config
 from utils.postprocessing import process_pred_stroke_masks_to_stroke_ids, process_stroke_segments
 
 cat = sys.argv[1]; limit = int(sys.argv[2]) if len(sys.argv) > 2 else None
-RUN = "pretrained_models/EBW7Q-S42"
+RUN = os.environ.get("MASKPLANNER_RUN", "pretrained_models/EBW7Q-S42")   # run folder: config.yaml + last_checkpoint.pth
 config = load_config(os.path.join(RUN, "config.yaml"))
 for k, v in dict(n_pred_traj_points=None, traj_with_equally_spaced_points=None, per_segment_confidence=False,
                  smooth_target_stroke_masks=False, out_prototypes=None, equal_in_3d_space=False).items():
     if k not in config: config[k] = v
+for k, v in dict(out_bboxes=None, weight_scheduler_factor=0.1, weight_scheduler_freq=1600).items():
+    if k not in config: config[k] = v
+if config.task_name == "PaintNet2_v2": config.task_name = "MaskPlanner"   # the method's name at training time
 device = "cpu"
 ckpt = torch.load(os.path.join(RUN, "last_checkpoint.pth"), map_location=device)
 try:
@@ -38,7 +41,7 @@ test = json.load(open(os.path.join(root, "test_split.json")))
 names = [n for n in test if os.path.exists(os.path.join(root, n, "paintnet_preprocessed_sample", NPZ))]
 if limit: names = names[:limit]
 print(cat, "samples:", len(names), "of", len(test))
-out_dir = os.path.join(WORK, "pred", cat); os.makedirs(out_dir, exist_ok=True)
+out_dir = os.path.join(WORK, os.environ.get("MASKPLANNER_PRED", "pred"), cat); os.makedirs(out_dir, exist_ok=True)
 
 for i, n in enumerate(names):
     dst = os.path.join(out_dir, n + ".pkl")

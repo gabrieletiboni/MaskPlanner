@@ -555,7 +555,7 @@ export class Viewer {
   private distance() {
     const fov = (this.camera.fov * Math.PI) / 180;
     const fit = this.radius / Math.sin(fov / 2);
-    return fit * (this.camera.aspect < 1 ? 0.95 / Math.max(0.55, this.camera.aspect) : 0.95);
+    return fit * (this.camera.aspect < 1 ? 0.95 / Math.max(0.55, this.camera.aspect) : 1.06);
   }
 
   private frame(resetDirection: boolean) {
@@ -617,7 +617,7 @@ export class Viewer {
     if (this.autoRotate) {
       // gentle sway around the starting view, so thin objects never end up edge-on
       this.swayPhase += dt * 0.32;
-      const offset = 0.42 * Math.sin(this.swayPhase);
+      const offset = 0.3 * Math.sin(this.swayPhase);
       const a = offset - this.swayOffset;
       this.swayOffset = offset;
       const p = this.camera.position;

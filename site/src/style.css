@@ -229,6 +229,10 @@ button {
   line-height: 1.5;
   color: var(--text-dim);
   transition: opacity 0.3s;
+  padding: 6px 10px;
+  margin: -6px -10px;
+  border-radius: 8px;
+  background: rgba(11, 13, 17, 0.7);
 }
 
 .tensor b {

@@ -10,6 +10,8 @@ from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.environ.get("MASKPLANNER_WORK", os.path.join(HERE, "work"))   # holds code/, zenodo/, pred/
 OUT = os.path.join(HERE, "..", "public", "data")
+# categories whose outputs come from the per-category run used in the paper (see from_run.py)
+PRED_DIR = {"windows-v2": "pred_official"}
 # folder with the final container predictions (containers-v2_{PRED,GT}_TNE34-S42_normals_postprocess*/<name>.txt)
 PHD = os.environ.get("CONTAINERS_PRED_DIR", os.path.join(WORK, "containers_pred"))
 S = 776.1721217165386     # joint-category scale factor (mm per normalized unit)
@@ -111,7 +113,7 @@ def export(cat, name):
     arrays = {}
     meta = {"name": name, "category": cat, "scale_mm": S, "q": Q}
 
-    pkl = os.path.join(WORK, "pred", cat, name + ".pkl")
+    pkl = os.path.join(WORK, PRED_DIR.get(cat, "pred"), cat, name + ".pkl")
     if cat != "containers-v2":
         d = pickle.load(open(pkl, "rb"))
         seg = pose6(d["segments"].reshape(-1, LAMBDA, 6))
@@ -123,7 +125,7 @@ def export(cat, name):
         arrays["mask_conf"] = np.round(d["mask_conf"] * 255).astype("u1")    # N
         path, path_ids = pose6(d["path"]), relabel(d["path_ids"])
         gt, gt_ids = pose6(d["gt"]), relabel(d["gt_ids"])
-        meta.update(model="EBW7Q-S42", stages=True, inference_ms=round(float(d["ms"]), 1))
+        meta.update(model=d.get("run", "EBW7Q-S42"), stages=True, inference_ms=round(float(d["ms"]), 1))
     else:
         # official per-category run (TNE34-S42): only final paths are available locally
         def load(kind, suffix=""):
