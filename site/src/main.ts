@@ -400,23 +400,6 @@ async function initExplorer(manifest: Manifest) {
   };
   matrix.onHover = (m) => viewer.setHighlightMask(m);
 
-  // dataset cards jump back to the explorer
-  const grid = $('dataset-grid');
-  manifest.categories.forEach((c) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'dataset-card';
-    const first = c.samples[0];
-    card.innerHTML = `
-      <img src="data/${first.category}/${first.name}.webp" alt="" loading="lazy" />
-      <div><b>${c.label}<span>${fmt(c.count)}</span></b><p>${c.blurb}</p></div>`;
-    card.addEventListener('click', () => {
-      showCategory(c.id);
-      $('explore').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    });
-    grid.append(card);
-  });
-
   // the walkthrough uses a window, so the gallery opens on a different kind of object
   showCategory((manifest.categories.find((c) => c.id === 'shelves-v2') ?? manifest.categories[0]).id);
   return viewer;

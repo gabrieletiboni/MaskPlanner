@@ -1057,56 +1057,37 @@ figcaption {
 
 /* ------------------------------------------------------------------ dataset, cite, footer */
 
-.dataset-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-}
-
-.dataset-card {
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--bg-raised);
-  overflow: hidden;
-  text-align: left;
+.dataset-list {
+  list-style: none;
+  margin: 0;
   padding: 0;
-  cursor: pointer;
-  transition: border-color 0.15s;
+  max-width: 760px;
+  border-top: 1px solid var(--line);
 }
 
-.dataset-card:hover {
-  border-color: var(--line-strong);
+.dataset-list li {
+  display: grid;
+  grid-template-columns: 120px 64px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-dim);
 }
 
-.dataset-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  background: var(--bg-inset);
-}
-
-.dataset-card div {
-  padding: 14px 16px 18px;
-}
-
-.dataset-card b {
-  display: flex;
-  justify-content: space-between;
+.dataset-list b {
+  color: var(--text);
   font-weight: 600;
 }
 
-.dataset-card b span {
-  color: var(--text-faint);
-  font-weight: 450;
+.dataset-list span {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
-}
-
-.dataset-card p {
-  margin-top: 4px;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: var(--text-dim);
+  text-align: right;
 }
 
 .download {
@@ -1296,9 +1277,6 @@ code {
   .stats {
     grid-template-columns: repeat(4, 1fr);
   }
-  .dataset-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .limits {
     grid-template-columns: 1fr;
   }
@@ -1381,6 +1359,17 @@ code {
   .explorer-main {
     height: 58svh;
     min-height: 360px;
+  }
+  .dataset-list li {
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+  }
+  .dataset-list li b {
+    grid-column: 1;
+  }
+  .dataset-list li span {
+    grid-column: 2;
+    grid-row: 1;
   }
   .limits-main {
     height: 52svh;
