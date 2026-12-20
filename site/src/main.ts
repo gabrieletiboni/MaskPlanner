@@ -7,7 +7,8 @@ import { MaskMatrix } from './matrix';
 import { pathCss } from './colors';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const fmt = (n: number) => n.toLocaleString('en');
+// no thousands separator: next to a tensor shape, "5,120 × 3" reads as two numbers
+const fmt = (n: number) => String(n);
 const SINGULAR: Record<string, string> = { Cuboids: 'Cuboid', Windows: 'Window', Shelves: 'Shelf', Containers: 'Container' };
 const singular = (label: string) => SINGULAR[label] ?? label;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;

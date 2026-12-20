@@ -19,6 +19,8 @@ const page = await browser.newPage();
 await page.setViewport({ width, height, deviceScaleFactor: scale });
 await page.goto(url, { waitUntil: 'networkidle0' });
 await page.evaluate(() => (document.documentElement.style.scrollBehavior = 'auto'));
+// the site's top bar is navigation, which a video does not need
+await page.addStyleTag({ content: 'header.nav { display: none !important; }' });
 await wait(2500);
 
 // eased scroll that puts the middle of a step in the middle of the screen
