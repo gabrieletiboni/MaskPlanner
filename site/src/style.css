@@ -647,6 +647,28 @@ h1 {
   margin-top: 16px;
 }
 
+/* play / pause mark in front of a text button's label */
+.btn-play {
+  min-width: 116px; /* widest label, so the controls beside it do not shift */
+}
+
+.btn-play i {
+  flex: none;
+  width: 0;
+  height: 0;
+  margin-right: 9px;
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.btn-play.playing i {
+  width: 10px;
+  height: 12px;
+  border: 0;
+  background: linear-gradient(90deg, currentColor 0 3.5px, transparent 3.5px 6.5px, currentColor 6.5px 10px);
+}
+
 .icon-btn {
   flex: none;
   width: 40px;

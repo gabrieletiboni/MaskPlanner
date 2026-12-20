@@ -164,7 +164,8 @@ async function initStory(manifest: Manifest) {
     else viewer.play();
   });
   viewer.onProgress = (u, playing) => {
-    playBtn.textContent = playing ? 'Pause' : u > 0 && u < 1 ? 'Resume' : 'Spray it';
+    playBtn.querySelector('span')!.textContent = playing ? 'Pause' : u > 0 && u < 1 ? 'Resume' : 'Spray it';
+    playBtn.classList.toggle('playing', playing);
   };
   viewer.onHover = (h) => {
     if (!h) return void (tooltip.hidden = true);
