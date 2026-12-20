@@ -1,536 +1,336 @@
-<!DOCTYPE html>
-<html lang="it">
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>MaskPlanner: a Framework for 3D Learning-Based Object-Centric Motion Generation and Applications to Robotic Spray Painting</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="assets/css/style.css"  />
-    <link rel="stylesheet" type="text/css" href="assets/css/animatedBackground.css"  />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MaskPlanner: Learning-Based Object-Centric Motion Generation from 3D Point Clouds</title>
+    <meta
+      name="description"
+      content="MaskPlanner predicts every spray-painting path for an unseen 3D object in a single forward pass. Explore the predictions interactively. IEEE Transactions on Robotics, 2026."
+    />
+    <meta name="theme-color" content="#0b0d11" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MaskPlanner: object-centric motion generation from 3D point clouds" />
+    <meta
+      property="og:description"
+      content="One forward pass turns a point cloud into every path a robot needs to spray-paint an object. Interactive results, IEEE T-RO 2026."
+    />
+    <meta property="og:image" content="https://gabrieletiboni.github.io/MaskPlanner/assets/img/social_card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://gabrieletiboni.github.io/MaskPlanner/" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="assets/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="shortcut icon" href="assets/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
     <link rel="manifest" href="assets/site.webmanifest" />
+    <script type="module" crossorigin src="./app/index-D7a61KT4.js"></script>
+    <link rel="stylesheet" crossorigin href="./app/index-BqBPWG4L.css">
   </head>
   <body>
-    <div id="citePopup">
-      <div id="citePopupContent">
-        <p>If you refer to MaskPlanner in your works or you use our Github repository, please consider citing:</p>
-          <div class="bibtexContainer">
-<pre>
-@ARTICLE{tibonimaskplanner,
-  author={Tiboni, Gabriele and Camoriano, Raffaello and Tommasi, Tatiana},
-  journal={IEEE Transactions on Robotics},
-  title={MaskPlanner: A Framework for 3D Learning-Based Object-Centric Motion Generation and Applications to Robotic Spray Painting},
-  year={2026},
-  volume={},
-  number={},
-  pages={1-20},
-  doi={10.1109/TRO.2026.3699455}
-}
-</pre>
-          </div>
-          <i id="closePopupIcon">&times;</i>
-      </div>
-    </div>
-
-    <header>
-      <div id="animContainer"></div>
-      <div id="headerBackground"></div>
-
-      <div id="elevatedContent">
-        <h1>MaskPlanner: a Framework for 3D Learning-Based Object-Centric Motion Generation<br/>and Applications to Robotic Spray Painting</h1>
-        <h3 style="font-style: normal;">G. Tiboni, R. Camoriano, T. Tommasi<br/>
-        IEEE Transactions on Robotics (T-RO), 2026</h3>
-
-        <div id="linksContainer">
-          <!-- <a href="#" target="_blank" class="iconLink">Paper <img src="assets/img/paper_icon2_64px.png"/></a> -->
-          <a href="https://ieeexplore.ieee.org/abstract/document/11544114" target="_blank">IEEE T-RO Paper</a>
-          <a href="https://arxiv.org/abs/2502.18745" target="_blank">Preprint</a>
-          <a href="https://github.com/vandal-lab/MaskPlanner" target="_blank" class="iconLink">Code <img src="assets/img/github_logo_light_64px.png"/></a>
-          <a href="#datasetTab">Dataset</a>
-          <a class="linkLike openCitePopup">Cite</a>
-        </div>
-      </div>
-
-      <!-- <div id="gifContainer">
-        <div>
-          <img src="assets/img/v14_max_azimuth_change15_cam_pos_id1_azimuthVel1.0_smooth_azimuth_update_pred_every5_reverse_transparent_SKIPfirstandlast100.gif" />
-        </div>
-      </div> -->
-      <div id="videoContainer">
-        <div>
-          <!-- <div id="videoPlaceholder">
-            <span>
-              <img src="assets/img/play2.png" />
-              <br/>
-              Video coming soon
-            </span>
-          </div> -->
-            <video controls>
-            <source src="assets/video/tro_video_final_v6_fullhd_60fps_OFFICIAL.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-        </div> 
-      </div>
+    <header class="nav" id="nav">
+      <a class="wordmark" href="#top">MaskPlanner</a>
+      <nav aria-label="Sections">
+        <a href="#method">Method</a>
+        <a href="#explore">Explore</a>
+        <a href="#results">Results</a>
+        <a href="#dataset">Dataset</a>
+      </nav>
+      <a class="btn btn-small" href="https://ieeexplore.ieee.org/abstract/document/11544114" target="_blank" rel="noopener">Paper</a>
     </header>
 
-    <section id="main">
-      <div id="intro">
-        <p>
-          <strong><em>Abstract</em></strong><br/>
-          Object-Centric Motion Generation (OCMG) plays a key role in a variety of industrial applications—such as robotic spray painting and welding—requiring efficient, scalable, and generalizable algorithms to plan multiple long-horizon trajectories over free-form 3D objects.
-          However, existing solutions rely on specialized heuristics, expensive optimization routines, or restrictive geometry assumptions that limit their adaptability to real-world scenarios.
-          In this work, we introduce a novel, fully data-driven framework that tackles OCMG directly from 3D point clouds, learning to generalize expert path patterns across free-form surfaces.
-          We propose MaskPlanner, a deep learning method that predicts local path segments for a given object while simultaneously inferring &ldquo;path masks&rdquo; to group these segments into distinct paths. This design induces the network to capture both local geometric patterns and global task requirements in a single forward pass.
-          Extensive experimentation on a realistic robotic spray painting scenario shows that our approach attains near-complete coverage (above 99%) for unseen objects, while it remains task-agnostic and does not explicitly optimize for paint deposition.
-          Moreover, our real-world validation on a 6-DoF specialized painting robot demonstrates that the generated paths are directly executable and yield expert-level painting quality.
-          We additionally provide empirical evidence that our approach remains complementary to downstream trajectory optimization methods, and applicable to tasks beyond spray painting.
-        </p>
-        <br/>
-        <p style="font-style: italic;">Authored by <a href="https://gabrieletiboni.com/" target="_blank" class="easyLink">Gabriele Tiboni</a>, <a href="https://scholar.google.com/citations?user=vBBJ2wkAAAAJ&hl=it" target="_blank" class="easyLink">Raffaello Camoriano</a>, and <a href="http://www.tatianatommasi.com/" target="_blank" class="easyLink">Tatiana Tommasi</a> from Politecnico di Torino.
-        </p>
-      </div>
-
-      <!-- 1. How MaskPlanner works -->
-      <div class="tab" id="methodTab">
-        <h2>How MaskPlanner works</h2>
-        <p>
-          MaskPlanner reframes motion generation as predicting, in a <strong>single forward pass</strong>, a set of local path <em>segments</em> together with a set of <em>path masks</em> that group those segments into complete paths. A PointNet++ encoder turns the raw 3D point cloud into global features, and two decoders jointly output the segments and masks. A lightweight postprocessing step then concatenates the segments belonging to each mask into smooth, executable long-horizon paths.
-          This design lets a single model handle a variable, a-priori-unknown number of variable-length, unordered paths&mdash;without any task-specific heuristics.
-        </p>
-        <div class="figureBlock wide">
-          <img src="assets/img/method_pipeline.png" alt="MaskPlanner training pipeline: point cloud encoded into global features, decoded into path segments and path masks">
-          <figcaption>Global point-cloud features are decoded into path segments and path masks in a single forward pass, supervised by our Point-to-Segment Chamfer Distance and a mask-prediction loss.</figcaption>
-        </div>
-      </div>
-
-      <!-- 2. The Extended PaintNet dataset (slider over the 4 categories) -->
-      <div class="tab" id="extendedDatasetTab">
-        <h2>The Extended PaintNet dataset</h2>
-        <p>
-          We release the <strong>Extended PaintNet</strong> dataset&mdash;<strong>3,088</strong> object/paths pairs, more than 3&times; the size of the original PaintNet. It spans four categories of growing complexity: <strong>Cuboids</strong> (simple raster patterns), <strong>Windows</strong> (a varying number of shorter paths), <strong>Shelves</strong> (convex and concave surfaces), and 88 real industrial <strong>Containers</strong> with high shape diversity. Use the arrows or dots to browse representative samples.
-        </p>
-        <div class="slider" data-slider>
-          <button class="slider-btn slider-prev" type="button" aria-label="Previous slide">&#8249;</button>
-          <div class="slider-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Extended PaintNet object samples">
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_cuboids_1.png" alt="Cuboid sample 1 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Cuboids</strong> &mdash; 1,000 simple objects with raster-like paths.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_cuboids_2.png" alt="Cuboid sample 2 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Cuboids</strong> &mdash; 1,000 simple objects with raster-like paths.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_cuboids_3.png" alt="Cuboid sample 3 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Cuboids</strong> &mdash; 1,000 simple objects with raster-like paths.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_cuboids_4.png" alt="Cuboid sample 4 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Cuboids</strong> &mdash; 1,000 simple objects with raster-like paths.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_cuboids_5.png" alt="Cuboid sample 5 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Cuboids</strong> &mdash; 1,000 simple objects with raster-like paths.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_cuboids_6.png" alt="Cuboid sample 6 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Cuboids</strong> &mdash; 1,000 simple objects with raster-like paths.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_windows_1.png" alt="Window sample 1 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Windows</strong> &mdash; 1,000 objects with a varying number of shorter paths.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_windows_2.png" alt="Window sample 2 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Windows</strong> &mdash; 1,000 objects with a varying number of shorter paths.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_windows_3.png" alt="Window sample 3 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Windows</strong> &mdash; 1,000 objects with a varying number of shorter paths.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_windows_4.png" alt="Window sample 4 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Windows</strong> &mdash; 1,000 objects with a varying number of shorter paths.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_windows_5.png" alt="Window sample 5 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Windows</strong> &mdash; 1,000 objects with a varying number of shorter paths.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_windows_6.png" alt="Window sample 6 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Windows</strong> &mdash; 1,000 objects with a varying number of shorter paths.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_shelves_1.png" alt="Shelf sample 1 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Shelves</strong> &mdash; 1,000 objects mixing convex and concave surfaces.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_shelves_2.png" alt="Shelf sample 2 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Shelves</strong> &mdash; 1,000 objects mixing convex and concave surfaces.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_shelves_3.png" alt="Shelf sample 3 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Shelves</strong> &mdash; 1,000 objects mixing convex and concave surfaces.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_shelves_4.png" alt="Shelf sample 4 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Shelves</strong> &mdash; 1,000 objects mixing convex and concave surfaces.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_shelves_5.png" alt="Shelf sample 5 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Shelves</strong> &mdash; 1,000 objects mixing convex and concave surfaces.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_shelves_6.png" alt="Shelf sample 6 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Shelves</strong> &mdash; 1,000 objects mixing convex and concave surfaces.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_containers_1.png" alt="Industrial container sample 1 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Containers</strong> &mdash; 88 real industrial objects with high shape diversity.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_containers_2.png" alt="Industrial container sample 2 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Containers</strong> &mdash; 88 real industrial objects with high shape diversity.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_containers_3.png" alt="Industrial container sample 3 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Containers</strong> &mdash; 88 real industrial objects with high shape diversity.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_containers_4.png" alt="Industrial container sample 4 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Containers</strong> &mdash; 88 real industrial objects with high shape diversity.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_containers_5.png" alt="Industrial container sample 5 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Containers</strong> &mdash; 88 real industrial objects with high shape diversity.</figcaption>
-            </figure>
-            <figure class="slider-slide">
-              <img src="assets/img/dataset_containers_6.png" alt="Industrial container sample 6 with spray-painting paths" loading="lazy">
-              <figcaption><strong>Containers</strong> &mdash; 88 real industrial objects with high shape diversity.</figcaption>
-            </figure>
+    <main id="top">
+      <!-- Guided walkthrough: one sticky 3D view, driven by the text steps -->
+      <section class="story" id="method" aria-label="How MaskPlanner works">
+        <div class="story-stage">
+          <div class="viewer" id="story-viewer" role="img" aria-label="Interactive 3D view of an object and its predicted paths"></div>
+          <div class="stage-hud">
+            <div class="tensor" id="story-tensor" aria-live="polite"></div>
+            <div class="matrix" id="story-matrix" hidden></div>
           </div>
-          <button class="slider-btn slider-next" type="button" aria-label="Next slide">&#8250;</button>
-          <div class="slider-dots" aria-hidden="true"></div>
+          <div class="loading" id="story-loading">Loading 3D view</div>
         </div>
-        <p>The full dataset is available for download in the <a href="#datasetTab" class="easyLink">Dataset</a> section below.</p>
-      </div>
 
-      <!-- 3. From segments to executable paths -->
-      <div class="tab" id="postprocessTab">
-        <h2>From segments to executable paths</h2>
-        <p>
-          At inference, the raw predicted segments are grouped by their path mask and turned into a single executable trajectory: redundant segments are filtered out, the remaining ones are optimally ordered via Edmonds' algorithm and a longest-path search, and the result is interpolated, upsampled and smoothed into a dense sequence of 6-DoF end-effector poses.
-        </p>
-        <div class="figureBlock wide">
-          <img src="assets/img/postprocessing_steps.png" alt="Postprocessing steps: raw segment predictions, filtering, ordering, smoothing">
-        </div>
-      </div>
+        <div class="story-steps">
+          <article class="step step-hero" data-step="hero">
+            <p class="venue">IEEE Transactions on Robotics · 2026</p>
+            <h1>MaskPlanner</h1>
+            <p class="subtitle">
+              A Framework for 3D Learning-Based Object-Centric Motion Generation and Applications to Robotic Spray Painting
+            </p>
+            <p class="authors">
+              <a href="https://gabrieletiboni.com/" target="_blank" rel="noopener">Gabriele Tiboni</a>,
+              <a href="https://scholar.google.com/citations?user=vBBJ2wkAAAAJ" target="_blank" rel="noopener">Raffaello Camoriano</a>,
+              <a href="http://www.tatianatommasi.com/" target="_blank" rel="noopener">Tatiana Tommasi</a>
+              <span>Politecnico di Torino</span>
+            </p>
+            <p class="pitch">
+              One forward pass turns a 3D point cloud into every path a robot needs to spray-paint an object it has never seen.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://ieeexplore.ieee.org/abstract/document/11544114" target="_blank" rel="noopener">Paper</a>
+              <a class="btn" href="https://arxiv.org/abs/2502.18745" target="_blank" rel="noopener">arXiv</a>
+              <a class="btn" href="https://github.com/vandal-lab/MaskPlanner" target="_blank" rel="noopener">Code</a>
+              <a class="btn" href="#dataset">Dataset</a>
+              <a class="btn" href="#cite">Cite</a>
+            </div>
+            <p class="scroll-cue" aria-hidden="true">Scroll to see how it works</p>
+          </article>
 
-      <!-- 4. Results: comparison to baselines (supersedes the old #introImg) -->
-      <div class="tab" id="resultsTab">
-        <h2>Results: comparison to baselines</h2>
-        <p>
-          Across all four categories, MaskPlanner's predictions stay closest to the expert ground truth. Compared to path-wise, autoregressive and point-wise baselines&mdash;and to an ablation without our Asymmetric Point-to-Segment (AP2S) curriculum&mdash;it best captures both fine local path structure and the correct global number of paths.
-        </p>
-        <div class="figureBlock wide">
-          <img src="assets/img/qualitative_results.png" alt="Qualitative comparison of MaskPlanner against baselines across object categories">
-          <figcaption>Main qualitative results: the raw network predictions are shown for a representative test sample of each object Category. Points displayed with the same color belong to the same path. Point orientations are not visible.</figcaption>
-        </div>
-      </div>
+          <article class="step" data-step="cloud">
+            <p class="eyebrow">01 · Input</p>
+            <h2>A point cloud of the object</h2>
+            <p>
+              The only input is geometry: 5,120 points sampled from the object's surface. There are no CAD features and no
+              rules written for this kind of part.
+            </p>
+          </article>
 
-      <!-- 5. Paint coverage in simulation -->
-      <div class="tab" id="coverageTab">
-        <h2>Paint coverage in simulation</h2>
-        <div class="statHighlight">
-          <span class="statNumber">&gt;99%</span>
-          <span class="statLabel">paint coverage on unseen Cuboids, Windows and Shelves; despite never optimizing for paint deposition.</span>
-        </div>
-        <p>
-          When the predicted paths are executed in a spray-painting simulator, MaskPlanner achieves the highest paint coverage and the lowest variance across every category, even though coverage is never part of its training objective.
-        </p>
-        <div class="figureBlock wide">
-          <img src="assets/img/paint_coverage.png" alt="Simulated paint coverage comparison on an industrial container">
-          <figcaption>Simulated paint coverage on an unseen container: yellow faces are covered. MaskPlanner matches the ground-truth coverage far more closely than the baselines.</figcaption>
-        </div>
-      </div>
+          <article class="step" data-step="segments">
+            <p class="eyebrow">02 · Segments</p>
+            <h2>Predict short path segments</h2>
+            <p>
+              A PointNet++ encoder compresses the whole object into one global feature. A decoder then outputs all segments
+              at once. Each segment is four consecutive 6D poses: a position and a spray direction. They come out unordered
+              and deliberately redundant.
+            </p>
+            <p class="hint hover-only">Hover a segment to read its values.</p>
+          </article>
 
-      <!-- 6. Real-world validation (slider over the pipeline stages) -->
-      <div class="tab" id="realworldTab">
-        <h2>Real-world validation</h2>
-        <p>
-          We deploy MaskPlanner on a real <strong>6-DoF Efort GR-680</strong> spray-painting robot. Given only the object point cloud, the full pipeline predicts all paths in <strong>~100&nbsp;ms</strong> (plus ~100&nbsp;ms of postprocessing). The generated trajectories are kinematically and dynamically feasible, and the final powder-coating result is indistinguishable from expert ground-truth paths.
+          <article class="step" data-step="masks">
+            <p class="eyebrow">03 · Path masks</p>
+            <h2>Predict which segments belong together</h2>
+            <p>
+              In the same forward pass, the network predicts a set of path masks. Each mask gives every segment a
+              probability of belonging to that path, plus a confidence that the path exists at all. A segment joins its most
+              probable confident mask.
+            </p>
+            <p class="hint hover-only">Hover a row of the matrix to see one mask on the object.</p>
+          </article>
+
+          <article class="step" data-step="filter">
+            <p class="eyebrow">04 · Postprocessing</p>
+            <h2>Filter, order, smooth</h2>
+            <p>
+              Within each mask, overlapping segments are dropped. The rest are ordered by finding a minimum spanning
+              arborescence with Edmonds' algorithm and following its longest path, then interpolated and smoothed.
+            </p>
+            <p class="figure-line" id="story-filter-count"></p>
+          </article>
+
+          <article class="step" data-step="paths">
+            <p class="eyebrow">05 · Output</p>
+            <h2>Paths a robot can execute</h2>
+            <p>
+              The result is a set of long 6-DoF paths: as many as the object needs, of any length, in no fixed order.
+              Nothing in training rewards paint coverage; the network only imitates expert paths.
+            </p>
+            <div class="step-controls">
+              <button class="btn btn-primary" id="story-play" type="button">Spray it</button>
+              <div class="segmented" id="story-source" role="group" aria-label="Paths shown">
+                <button type="button" data-value="pred" aria-pressed="true">Prediction</button>
+                <button type="button" data-value="gt" aria-pressed="false">Expert</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="explore">
+        <div class="section-head">
+          <h2>Explore predictions on unseen objects</h2>
+          <p>Every object below is from the test split. Drag to rotate, pinch to zoom.</p>
+        </div>
+
+        <div class="explorer">
+          <div class="explorer-main">
+            <div class="viewer" id="explore-viewer" role="img" aria-label="Interactive 3D view of the selected object"></div>
+            <div class="stage-hud">
+              <div class="tensor" id="explore-tensor" aria-live="polite"></div>
+              <div class="matrix" id="explore-matrix" hidden></div>
+            </div>
+            <div class="loading" id="explore-loading" hidden>Loading object</div>
+          </div>
+
+          <aside class="panel" aria-label="View controls">
+            <div class="panel-block">
+              <p class="panel-title" id="ex-title"></p>
+              <p class="panel-sub" id="ex-sub"></p>
+            </div>
+
+            <div class="panel-block">
+              <p class="label">Show</p>
+              <div class="segmented segmented-wrap" id="ex-stage" role="group" aria-label="Pipeline stage">
+                <button type="button" data-value="cloud">Input</button>
+                <button type="button" data-value="segments">Segments</button>
+                <button type="button" data-value="masks">Masks</button>
+                <button type="button" data-value="filter">Filtered</button>
+                <button type="button" data-value="paths">Paths</button>
+              </div>
+              <p class="note" id="ex-stage-note" hidden>
+                Containers are the hardest category: the model sees only 70 of them in training. Its intermediate
+                outputs are not included here, so only the final paths are shown.
+              </p>
+            </div>
+
+            <div class="panel-block" id="ex-paths-block">
+              <p class="label">Paths from</p>
+              <div class="segmented" id="ex-source" role="group" aria-label="Paths shown">
+                <button type="button" data-value="pred" aria-pressed="true">Prediction</button>
+                <button type="button" data-value="gt" aria-pressed="false">Expert</button>
+              </div>
+              <div class="transport">
+                <button class="icon-btn" id="ex-play" type="button" aria-label="Play spray animation"></button>
+                <input id="ex-scrub" type="range" min="0" max="1000" value="1000" aria-label="Spray progress" />
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="ex-ticks" />
+                <span>Gun orientation</span>
+              </label>
+            </div>
+
+            <dl class="stats" id="ex-stats"></dl>
+          </aside>
+        </div>
+
+        <div class="gallery">
+          <div class="tabs" id="ex-tabs" role="tablist" aria-label="Object category"></div>
+          <div class="thumbs" id="ex-thumbs"></div>
+        </div>
+      </section>
+
+      <section class="section" id="results">
+        <div class="section-head">
+          <h2>Results</h2>
+        </div>
+
+        <div class="tiles">
+          <div class="tile">
+            <p class="tile-number">&gt;99%</p>
+            <p class="tile-label">paint coverage on unseen cuboids, windows and shelves in simulation, without ever optimising for paint deposition</p>
+          </div>
+          <div class="tile">
+            <p class="tile-number">~100&nbsp;ms</p>
+            <p class="tile-label">to predict all paths for an object, plus about 100&nbsp;ms of postprocessing</p>
+          </div>
+          <div class="tile">
+            <p class="tile-number">6-DoF</p>
+            <p class="tile-label">paths executed as predicted on a real Efort GR-680 painting robot, with expert-level finish</p>
+          </div>
+        </div>
+
+        <h3>On a real robot</h3>
+        <p class="lead">
+          Given only the object's point cloud, the predicted paths are kinematically and dynamically feasible, and the
+          powder-coated result is indistinguishable from the one obtained with expert paths.
         </p>
-        <div class="videoRow">
+        <div class="video-row">
           <figure>
-            <video muted loop autoplay playsinline controls preload="metadata">
-              <source src="assets/video/realworld_cuboid_execution.mp4" type="video/mp4">
-              Your browser does not support the video tag.
+            <video muted loop playsinline preload="metadata" data-autoplay>
+              <source src="assets/video/realworld_cuboid_execution.mp4" type="video/mp4" />
             </video>
-            <figcaption><strong>Cuboid</strong> &mdash; MaskPlanner paths executed on the real robot.</figcaption>
+            <figcaption>Cuboid</figcaption>
           </figure>
           <figure>
-            <video muted loop autoplay playsinline controls preload="metadata">
-              <source src="assets/video/realworld_window_execution.mp4" type="video/mp4">
-              Your browser does not support the video tag.
+            <video muted loop playsinline preload="metadata" data-autoplay>
+              <source src="assets/video/realworld_window_execution.mp4" type="video/mp4" />
             </video>
-            <figcaption><strong>Window</strong> &mdash; MaskPlanner paths executed on the real robot.</figcaption>
+            <figcaption>Window</figcaption>
           </figure>
         </div>
-      </div>
 
-      <div class="tab" id="datasetTab">
-        <h2>Dataset</h2>
-           <!-- <p class="comingSoon">
-            Coming Soon
-          </p> -->
+        <h3>Against other approaches</h3>
+        <p class="lead">
+          Compared with path-wise, autoregressive and point-wise baselines, and with an ablation that removes the
+          Asymmetric Point-to-Segment curriculum, MaskPlanner stays closest to the expert in both local path structure
+          and number of paths.
+        </p>
+        <figure class="paper-figure">
+          <img src="assets/img/qualitative_results.png" alt="Predictions of MaskPlanner and four baselines next to the ground truth, for one test object per category" loading="lazy" />
+          <figcaption>Raw network predictions for one test object per category. Points with the same colour belong to the same path.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <img src="assets/img/paint_coverage.png" alt="Simulated paint coverage of each method on an unseen container" loading="lazy" />
+          <figcaption>Simulated paint coverage on an unseen container. Yellow faces are covered.</figcaption>
+        </figure>
+
+        <h3>Video</h3>
+        <figure class="video-main">
+          <video controls preload="metadata" poster="assets/img/video_poster.jpg">
+            <source src="assets/video/tro_video_final_v6_fullhd_60fps_OFFICIAL.mp4" type="video/mp4" />
+          </video>
+        </figure>
+      </section>
+
+      <section class="section" id="dataset">
+        <div class="section-head">
+          <h2>Extended PaintNet dataset</h2>
           <p>
-          <strong>Download the Extended PaintNet dataset at <a target="_blank" href="https://zenodo.org/records/14967945" class="easyLink">https://zenodo.org/records/14967945</a></strong>.
-        </p>
-
-        <p>You may unzip the object categories (cuboids, windows, shelves, containers) at the link above into a local path <span class="inlineCode">path/to/dataset/</span>. Then, add the environment variable <span class="inlineCode">export PAINTNET_ROOT=path/to/dataset/</span>.</p>
-      </div>
-
-      <!-- <div class="tab" id="contributionsSection">
-        <h2>Contributions</h2>
-        <ul class="easyUl">
-          <li>Item 1</li>
-          <li>Item 2</li>
-          <li>Item 3</li>
-        </ul>
-        <p class="comingSoon">
-          Coming Soon
-        </p>
-      </div> -->
-
-      <!-- <div class="tab" id="findingsSection">
-          <h2>Highlights</h2>
-          <div class="main-list">
-            <span>
-              <span class="index">#1</span>
-              <span class="content">
-                <span class="title">
-                  A novel method for estimating dynamics parameters distributions from offline collected real-world data is presented.
-                </span>
-              </span>
-            </span>
-            <span>
-              <span class="index">#2</span>
-              <span class="content">
-                <span class="title">
-                  Robot policies trained with DROPO can efficiently transfer to the real world.
-                </span>
-              </span>
-              
-            </span>
-            <span>
-              <span class="index">#3</span>
-              <span class="content">
-                <span class="title">
-                  Human demonstrations can be used for safe and data-efficient simulator tuning.
-                </span>
-              </span>
-            </span>
-            <span>
-              <span class="index">#4</span>
-              <span class="content">
-                <span class="title">
-                  Probabilistic metrics are crucial for optimizing dynamics parameters distributions. 
-                </span>
-              </span>
-            </span>
-          </div> 
-      </div> -->
-
-      <!-- <div class="tab">
-          <h2>Conclusions</h2>
-          <p class="comingSoon">
-            Coming Soon
+            3,088 objects paired with expert spray-painting paths, more than three times the size of the original PaintNet.
           </p>
-      </div> -->
+        </div>
+        <div class="dataset-grid" id="dataset-grid"></div>
+        <div class="download">
+          <a class="btn btn-primary" href="https://zenodo.org/records/14967945" target="_blank" rel="noopener">Download from Zenodo</a>
+          <p>
+            Unzip the categories into one folder and point the code at it with
+            <code>export PAINTNET_ROOT=path/to/dataset/</code>
+          </p>
+        </div>
+      </section>
 
-      <div class="tab" id="acknowledgementsTab">
-        <h2>Acknowledgments</h2>
+      <section class="section" id="cite">
+        <div class="section-head">
+          <h2>Cite</h2>
+        </div>
+        <div class="bibtex">
+          <button class="btn btn-small" id="copy-bib" type="button">Copy</button>
+          <pre id="bib">@article{tibonimaskplanner,
+  author  = {Tiboni, Gabriele and Camoriano, Raffaello and Tommasi, Tatiana},
+  journal = {IEEE Transactions on Robotics},
+  title   = {MaskPlanner: A Framework for 3D Learning-Based Object-Centric Motion Generation and Applications to Robotic Spray Painting},
+  year    = {2026},
+  pages   = {1-20},
+  doi     = {10.1109/TRO.2026.3699455}
+}</pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <a href="https://gabrieletiboni.com/" target="_blank" rel="noopener">Gabriele Tiboni</a>,
+        <a href="https://scholar.google.com/citations?user=vBBJ2wkAAAAJ" target="_blank" rel="noopener">Raffaello Camoriano</a>,
+        <a href="http://www.tatianatommasi.com/" target="_blank" rel="noopener">Tatiana Tommasi</a> · Politecnico di Torino
+      </p>
+      <p class="fine">
+        The paint shown in the 3D views is an illustration of where the spray reaches, not the simulator used for the
+        coverage results in the paper. Paths are drawn a few centimetres off the surface so they stay visible.
+        The predictions shown in 3D are actual model outputs on test objects of the Extended PaintNet dataset.
+      </p>
+      <details class="ack">
+        <summary>Acknowledgments</summary>
         <p>
-          This study was carried out within the FAIR &mdash; Future Artificial Intelligence Research and received funding from the European Union Next-GenerationEU (PIANO NAZIONALE DI RIPRESA E RESILIENZA (PNRR) &ndash; MISSIONE 4 COMPONENTE 2, INVESTIMENTO 1.3 &ndash; D.D. 1555 11/10/2022, PE00000013). This manuscript reflects only the authors&rsquo; views and opinions; neither the European Union nor the European Commission can be considered responsible for them.
+          This study was carried out within the FAIR &ndash; Future Artificial Intelligence Research and received
+          funding from the European Union Next-GenerationEU (PIANO NAZIONALE DI RIPRESA E RESILIENZA (PNRR) &ndash;
+          MISSIONE 4 COMPONENTE 2, INVESTIMENTO 1.3 &ndash; D.D. 1555 11/10/2022, PE00000013). This manuscript reflects
+          only the authors&rsquo; views and opinions; neither the European Union nor the European Commission can be
+          considered responsible for them.
         </p>
         <p>
-          We also acknowledge the support of the European H2020 ELISE project (<a href="https://www.elise-ai.eu" target="_blank" class="easyLink">www.elise-ai.eu</a>) and the CINECA award under the ISCRA initiative (DRE-URL - HP10CF881L) for the availability of HPC resources and support.
+          We also acknowledge the support of the European H2020 ELISE project (<a href="https://www.elise-ai.eu" target="_blank" rel="noopener">www.elise-ai.eu</a>)
+          and the CINECA award under the ISCRA initiative (DRE-URL - HP10CF881L) for the availability of HPC resources
+          and support.
         </p>
         <p>
-          This work was supported by the <a href="https://www.efortrobotics.com/" target="_blank" class="easyLink">EFORT</a> group, providing the authors with domain knowledge, original object meshes, trajectory data, and access to the proprietary spray painting simulator and hardware used during the experiments.
+          This work was supported by the <a href="https://www.efortrobotics.com/" target="_blank" rel="noopener">EFORT</a>
+          group, providing the authors with domain knowledge, original object meshes, trajectory data, and access to
+          the proprietary spray painting simulator and hardware used during the experiments.
         </p>
-      </div>
-
-      <div class="tab">
-          <h2>Citing</h2>
-          <div class="bibtexContainer">
-<pre>
-@ARTICLE{tibonimaskplanner,
-  author={Tiboni, Gabriele and Camoriano, Raffaello and Tommasi, Tatiana},
-  journal={IEEE Transactions on Robotics},
-  title={MaskPlanner: A Framework for 3D Learning-Based Object-Centric Motion Generation and Applications to Robotic Spray Painting},
-  year={2026},
-  volume={},
-  number={},
-  pages={1-20},
-  doi={10.1109/TRO.2026.3699455}
-}
-</pre>
-          </div>
-      </div>
-    </section>
-
-    <footer>
-      If you have any questions, please contact us at <a href="mailto:gabriele.tiboni@polito.it" class="easyLink">gabriele.tiboni@polito.it</a>
+      </details>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-    <script type="text/javascript">
-
-      const init_brad = 35;
-      $('#headerBackground').css("border-radius", init_brad+"%");
-      $('#animContainer').css("border-radius", init_brad+"%");
-
-      // check if viewport is mobile or desktop
-      const isMobile = window.matchMedia("only screen and (max-width: 760px)").matches;
-      const isTablet = window.matchMedia("only screen and (max-width: 1024px)").matches;
-      
-
-      function init() {
-        loadAnimatedBackground();
-        initSliders();
-
-        if (!isMobile && !isTablet) {
-          $('body').on('scroll', function() {
-            var scroll = $('body').scrollTop();
-            var viewportHeight = $(window).height();  // get viewport height
-
-            // max_brad = 35;
-            new_brad = init_brad - ((init_brad/viewportHeight) * scroll)
-            if (scroll <= viewportHeight) {
-              $("#headerBackground").css("border-radius", new_brad+"%");
-              $('#animContainer').css("border-radius", new_brad+"%");
-            }
-          });
-        }
-      }
-
-      //scroll to div
-      $('a[href^="#"]').on('click', function(event) {
-
-          var target = $( $(this).attr('href') );
-
-          if( target.length ) {
-              event.preventDefault();
-              $('html, body').animate({
-                  // scrollTop: target.offset().top - 30
-                  scrollTop: target.offset().top+$('body').scrollTop()-10
-              }, 600);
-          }
-
-      });
-
-      $(document).on('click', '.openCitePopup', function() {
-        $(document.getElementById("citePopup")).fadeIn(200);
-      });
-
-      $(document).on('click', '#citePopup', function() {
-        if (!$(event.target).closest(document.getElementById("citePopupContent")).length) {
-          $(document.getElementById("citePopup")).fadeOut(200);
-        }
-      });
-
-      $(document.getElementById("closePopupIcon")).on('click', function() {
-          $(document.getElementById("citePopup")).fadeOut(200);
-      });
-
-      function loadAnimatedBackground() {
-        $("#animContainer").load("assets/include/animatedBackground.html");
-      }
-
-      // Lightweight, dependency-free horizontal sliders (CSS scroll-snap + buttons).
-      // Idempotent and supports multiple independent sliders on the page.
-      function initSliders() {
-        var sliders = document.querySelectorAll('[data-slider]');
-        for (var s = 0; s < sliders.length; s++) {
-          (function(slider) {
-            if (slider.dataset.sliderReady) return;   // guard against double-init
-            slider.dataset.sliderReady = "1";
-
-            var track = slider.querySelector('.slider-track');
-            var slides = track.querySelectorAll('.slider-slide');
-            var dotsWrap = slider.querySelector('.slider-dots');
-            var prev = slider.querySelector('.slider-prev');
-            var next = slider.querySelector('.slider-next');
-            if (!track || !slides.length) return;
-
-            function step() {
-              return slides[0].getBoundingClientRect().width || track.clientWidth;
-            }
-            function go(dir) {
-              track.scrollBy({ left: dir * step(), behavior: 'smooth' });
-            }
-            function currentIndex() {
-              return Math.round(track.scrollLeft / step());
-            }
-
-            // build navigation dots
-            if (dotsWrap) {
-              for (var i = 0; i < slides.length; i++) {
-                (function(idx) {
-                  var dot = document.createElement('button');
-                  dot.type = 'button';
-                  dot.className = 'slider-dot';
-                  dot.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
-                  dot.addEventListener('click', function() {
-                    track.scrollTo({ left: idx * step(), behavior: 'smooth' });
-                  });
-                  dotsWrap.appendChild(dot);
-                })(i);
-              }
-            }
-            var dots = dotsWrap ? dotsWrap.querySelectorAll('.slider-dot') : [];
-
-            function refresh() {
-              var idx = currentIndex();
-              for (var d = 0; d < dots.length; d++) {
-                if (d === idx) dots[d].classList.add('active');
-                else dots[d].classList.remove('active');
-              }
-              if (prev) prev.disabled = idx <= 0;
-              if (next) next.disabled = idx >= slides.length - 1;
-            }
-
-            if (prev) prev.addEventListener('click', function() { go(-1); });
-            if (next) next.addEventListener('click', function() { go(1); });
-
-            // arrow keys only when the track itself is focused (never hijacks page scroll)
-            track.addEventListener('keydown', function(e) {
-              if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-              else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-            });
-
-            // scoped to the track element, so it does not touch the header scroll animation
-            var raf;
-            track.addEventListener('scroll', function() {
-              if (raf) cancelAnimationFrame(raf);
-              raf = requestAnimationFrame(refresh);
-            });
-            window.addEventListener('resize', refresh);
-            refresh();
-          })(sliders[s]);
-        }
-      }
-
-      init();
-
-      
-    </script>
+    <div class="tooltip" id="tooltip" hidden></div>
   </body>
 </html>

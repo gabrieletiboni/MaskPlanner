@@ -6,3 +6,7 @@ local/
 *.sh
 .claude/
 .DS_Store
+# website
+site/node_modules/
+site/pipeline/work/
+site/pipeline/.venv/

@@ -40,6 +40,20 @@
 </table>
 
 
+## Website
+
+The project page is built from [`site/`](site) into `docs/`, which GitHub Pages serves:
+
+```bash
+cd site
+npm install
+npm run dev      # local preview
+npm run build    # regenerates ../docs
+```
+
+See [`site/README.md`](site/README.md) for details, including how the interactive 3D data was produced.
+
+
 ## Citation
 
 If you find this repository useful, please consider citing:
