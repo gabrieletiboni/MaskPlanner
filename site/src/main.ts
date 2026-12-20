@@ -62,6 +62,10 @@ const METHODS: Record<string, { name: string; note: string }> = {
     note: 'Predicts every path directly, as one sequence of poses of bounded length.',
   },
 };
+// The explorer shows one object per category: the one in the paper's qualitative figure (the first of each
+// category in the manifest). Set to true, and uncomment the gallery in index.html, to also offer the other
+// test objects that are exported with the site.
+const SHOW_GALLERY = false;
 const TAGS: Record<string, { title: string }> = {
   figure: { title: "object of the paper's figure" },
   robot: { title: 'painted on the real robot' },
@@ -207,8 +211,8 @@ async function initExplorer(manifest: Manifest) {
   const tensor = $('explore-tensor');
   const matrix = new MaskMatrix($('explore-matrix'));
   const loading = $('explore-loading');
-  const tabs = $('ex-tabs');
-  const thumbs = $('ex-thumbs');
+  const tabs = $('ex-cats');
+  const thumbs = SHOW_GALLERY ? $('ex-thumbs') : null;
   const playBtn = $<HTMLButtonElement>('ex-play');
   const scrub = $<HTMLInputElement>('ex-scrub');
   const stageButtons = [...$('ex-stage').querySelectorAll('button')];
@@ -221,7 +225,10 @@ async function initExplorer(manifest: Manifest) {
   const setStageUi = bindSegmented($('ex-stage'), (v) => applyStage(v as Stage));
   const sourceButtons = [...$('ex-source').querySelectorAll('button')];
   let source: Source = 'pred';
-  const setSourceUi = bindSegmented($('ex-source'), (v) => applySource(v));
+  const setSourceUi = bindSegmented($('ex-source'), (v) => {
+    if (stage !== 'paths') applyStage('paths');
+    applySource(v);
+  });
 
   function applySource(next: Source) {
     if (!current) return;
@@ -303,7 +310,7 @@ async function initExplorer(manifest: Manifest) {
 
   async function select(entry: ManifestEntry) {
     const mine = ++token;
-    [...thumbs.children].forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.name === entry.name)));
+    if (thumbs) [...thumbs.children].forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.name === entry.name)));
     loading.hidden = false;
     source = 'pred';
     renderStats(entry);
@@ -332,9 +339,10 @@ async function initExplorer(manifest: Manifest) {
 
   function showCategory(id: string, pick = 0) {
     category = manifest.categories.find((c) => c.id === id) ?? manifest.categories[0];
-    [...tabs.children].forEach((t) => t.setAttribute('aria-selected', String((t as HTMLElement).dataset.id === category.id)));
-    thumbs.innerHTML = '';
-    category.samples.forEach((entry, i) => {
+    [...tabs.children].forEach((t) => t.setAttribute('aria-pressed', String((t as HTMLElement).dataset.id === category.id)));
+    // further test objects of the category (hidden for now, see SHOW_GALLERY)
+    if (thumbs) thumbs.innerHTML = '';
+    (thumbs ? category.samples : []).forEach((entry, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.dataset.name = entry.name;
@@ -349,7 +357,7 @@ async function initExplorer(manifest: Manifest) {
         b.setAttribute('aria-label', `${singular(category.label)} ${i + 1}, ${TAGS[entry.tag].title}`);
       }
       b.addEventListener('click', () => select(entry));
-      thumbs.append(b);
+      thumbs!.append(b);
     });
     select(category.samples[pick]);
   }
@@ -358,7 +366,7 @@ async function initExplorer(manifest: Manifest) {
     const t = document.createElement('button');
     t.type = 'button';
     t.dataset.id = c.id;
-    t.setAttribute('role', 'tab');
+    t.setAttribute('aria-pressed', 'false');
     t.textContent = c.label;
     t.addEventListener('click', () => showCategory(c.id));
     tabs.append(t);

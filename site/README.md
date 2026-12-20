@@ -64,6 +64,8 @@ segments, masks and confidences.
 - Walkthrough and hero: window `101_wr1fr_1`, with the model whose paths were executed on the real robot
   (`GZ9WH-S52`). The real-robot cuboid `232_cube_1000_719_1396` uses `JJ486-S52`.
 - First object of each category: the one in the paper's qualitative figure (test samples 10, 13, 13 and 10).
+  The explorer shows only these four, with a picker for the method. The other gallery objects are still
+  exported; `SHOW_GALLERY` in `src/main.ts` and a commented block in `index.html` bring them back.
 - Remaining gallery objects: picked automatically to cover different shapes, among the 80% of test objects
   closest to the expert paths. The limitations section shows hand-picked objects from the other end.
 - Baselines: final output only. The point-wise baseline predicts unordered poses, so it is drawn as points.

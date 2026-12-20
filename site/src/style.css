@@ -538,6 +538,83 @@ h1 {
   cursor: grabbing;
 }
 
+/* pickers laid over the 3D view: categories down the side, methods along the bottom, as in the paper's figure */
+.pick {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 20px;
+  background: rgba(14, 17, 22, 0.82);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.pick button {
+  flex: none;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 14px;
+  font-weight: 520;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.pick button b {
+  font-weight: 680;
+}
+
+.pick button:hover:not([aria-pressed='true']) {
+  color: var(--text);
+}
+
+.pick button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--accent-ink);
+}
+
+.pick button[hidden] {
+  display: none;
+}
+
+.pick-methods {
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pick-methods::-webkit-scrollbar {
+  display: none;
+}
+
+.pick-cats {
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+}
+
+.pick-cats button {
+  text-align: left;
+}
+
+/* the tensor label and mask matrix sit above the method picker */
+.explorer-main .stage-hud {
+  bottom: 76px;
+}
+
 .panel {
   border-left: 1px solid var(--line);
   padding: 22px 20px;
@@ -1308,6 +1385,42 @@ code {
   .limits-main {
     height: 52svh;
     min-height: 320px;
+  }
+  .explorer-main {
+    height: 66svh;
+    min-height: 440px;
+  }
+  .pick button {
+    height: 34px;
+    padding: 0 11px;
+    font-size: 13.5px;
+  }
+  .pick-cats {
+    left: 50%;
+    top: 12px;
+    transform: translateX(-50%);
+    flex-direction: row;
+    max-width: calc(100% - 24px);
+  }
+  .pick-cats button {
+    padding: 0 9px;
+  }
+  /* six methods do not fit in one row on a phone: two rows of three, still in the paper's order */
+  .pick-methods {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    transform: none;
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pick-methods button {
+    padding: 0 4px;
+    font-size: 13px;
+  }
+  .explorer-main .stage-hud {
+    bottom: 98px;
   }
   .stats {
     grid-template-columns: 1fr 1fr;

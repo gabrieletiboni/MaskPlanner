@@ -30,7 +30,7 @@ for (const sel of ['[data-step=segments]', '[data-step=masks]', '[data-step=path
   await wait(1200);
 }
 await page.evaluate(() => document.querySelector('#explore').scrollIntoView({ block: 'start' }));
-for (const b of await page.$$('#ex-tabs button')) {
+for (const b of await page.$$('#ex-cats button')) {
   await b.click();
   await wait(1500);
 }

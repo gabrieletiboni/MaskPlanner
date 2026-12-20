@@ -17,9 +17,9 @@ const show = (sel) => page.evaluate((s) => { document.documentElement.style.scro
 const shot = (name, sel) => (sel ? page.$(sel).then((el) => el.screenshot({ path: `${out}/${name}.jpg`, type: 'jpeg', quality: 78 })) : page.screenshot({ path: `${out}/${name}.jpg`, type: 'jpeg', quality: 78 }));
 await wait(3000);
 await show('#explore');
-const cats = await page.$$eval('#ex-tabs button', (bs) => bs.map((b) => b.dataset.id));
+const cats = await page.$$eval('#ex-cats button', (bs) => bs.map((b) => b.dataset.id));
 for (const cat of cats) {
-  await page.click(`#ex-tabs button[data-id="${cat}"]`);
+  await page.click(`#ex-cats button[data-id="${cat}"]`);
   await wait(2500);
   for (const m of ['pred', 'gt', 'segwise', 'pointwise', 'autoreg', 'pathwise']) {
     await page.click(`#ex-source button[data-value="${m}"]`);
