@@ -69,5 +69,7 @@ segments, masks and confidences.
 - Baselines: final output only. The point-wise baseline predicts unordered poses, so it is drawn as points.
 - Each run uses its own normalisation (`utils/disk.py` in the code). `from_runs.py` converts positions to the
   one of the public preprocessed files, 776.17 mm per unit.
-- The paint animation marks surface within reach of the spray cone. It is an illustration, not the paint
-  simulator used for the coverage numbers in the paper.
+- The spray animation is a simple powder-deposition model computed in the browser (`src/paint.ts`): each
+  waypoint deposits powder inside the footprint of its spray cone (radius 110 mm), most at the centre, and the
+  amounts add up to full cover. It is an illustration, not the paint simulator used for the coverage numbers
+  in the paper.

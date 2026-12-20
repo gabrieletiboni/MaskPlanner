@@ -16,7 +16,6 @@ Q = 8000.0                # int16 quantisation: value = int / Q
 W_ORIENT = 0.25
 LAMBDA = 4
 PAINT_EDGE_MM = 44.0
-PAINT_RADIUS_MM = 110.0
 TARGET_FACES = {"cuboids-v2": 3000, "windows-v2": 6000, "shelves-v2": 6000, "containers-v2": 30000}
 
 
@@ -74,24 +73,6 @@ def path_u(p, ids):
         d = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(p[idx, :3], axis=0), axis=1))])
         u[idx] = tot + d; tot += d[-1]
     return u / max(tot, 1e-9)
-
-
-def paint_times(pts, nrm, p, u, radius):
-    """Illustrative deposition: a surface point is reached when a waypoint passes within `radius`
-    of it while the gun faces that side of the surface. Returns per-point time in [0,1], inf if never."""
-    tree = cKDTree(pts)
-    def run(signed):
-        t = np.full(len(pts), np.inf)
-        for w in np.argsort(u):
-            near = tree.query_ball_point(p[w, :3], radius)
-            if not near: continue
-            near = np.asarray(near)
-            d = nrm[near] @ p[w, 3:6]
-            ok = near[(d < -0.2) if signed else (np.abs(d) > 0.2)]
-            t[ok] = np.minimum(t[ok], u[w])
-        return t
-    ts, ta = run(True), run(False)
-    return ts if np.isfinite(ts).sum() >= 0.9 * np.isfinite(ta).sum() else ta
 
 
 # categories with paths inside the object: elevations (degrees) to try for the starting camera direction
@@ -162,7 +143,7 @@ def export(cat, name):
 
     o = np.argsort(path_ids, kind="stable"); path, path_ids = path[o], path_ids[o]
     o = np.argsort(gt_ids, kind="stable"); gt, gt_ids = gt[o], gt_ids[o]
-    # paint is shown per vertex, so the surface is subdivided until its edges are short enough
+    # powder is shown per vertex (computed in the browser), so the surface is subdivided until its edges are short enough
     edge = PAINT_EDGE_MM / S
     while True:
         sv, sf = trimesh.remesh.subdivide_to_size(mv, mf, edge)
@@ -170,14 +151,9 @@ def export(cat, name):
         if len(tm.vertices) <= 45000: break
         edge *= 1.25
     mv, mf = np.asarray(tm.vertices), np.asarray(tm.faces)
-    pn = np.asarray(tm.vertex_normals)
     arrays["mesh_pos"] = q16(mv); arrays["mesh_idx"] = mf.astype("<u4" if len(mv) > 65535 else "<u2")
     u_p, u_g = path_u(path, path_ids), path_u(gt, gt_ids)
     arrays["path_u"] = qt(u_p); arrays["gt_u"] = qt(u_g)
-    t_pred = paint_times(mv, pn, path, u_p, PAINT_RADIUS_MM / S)
-    arrays["paint_t"] = qt(t_pred)
-    arrays["paint_t_gt"] = qt(paint_times(mv, pn, gt, u_g, PAINT_RADIUS_MM / S))
-    meta["paint_reach"] = round(float(np.isfinite(t_pred).mean()), 3)
     arrays["path"] = q16(path); arrays["path_id"] = path_ids.astype("u1")
     arrays["gt"] = q16(gt); arrays["gt_id"] = gt_ids.astype("u1")
 

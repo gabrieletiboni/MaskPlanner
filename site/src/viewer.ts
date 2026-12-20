@@ -4,6 +4,7 @@ import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import type { Sample } from './data';
+import { deposit, type Deposition } from './paint';
 import { NEUTRAL, pathColor } from './colors';
 
 export type Stage = 'object' | 'cloud' | 'segments' | 'masks' | 'filter' | 'paths';
@@ -34,6 +35,7 @@ const LEVELS: Record<Stage, Levels> = {
 };
 
 const GUN_STANDOFF = 0.2; // normalised units (about 155 mm)
+const PAINT_RADIUS = 0.142; // radius of the spray cone's footprint on the surface (about 110 mm)
 // Waypoints lie on the surface itself, so lines are drawn this far back along the spray direction
 // (about 26 mm) to stay visible. Hover values and playback use the true positions.
 const LIFT = 0.034;
@@ -108,8 +110,11 @@ export class Viewer {
     uProgress: { value: 1 },
     uPaint: { value: 0 },
     uPaintColor: { value: new THREE.Color(0xd9d3c5) },
-    uFresh: { value: new THREE.Color(0xfff6e0) },
+    uPassW: { value: 0.01 },
   };
+  /** powder deposition of the paths that can be played, computed the first time each is sprayed */
+  private paint = new Map<Source, Deposition>();
+  private paintShown: Source | null = null;
   private segKept?: LineSegments2;
   private segRemoved?: LineSegments2;
   private segKeptIdx: number[] = [];
@@ -224,7 +229,11 @@ export class Viewer {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(s.meshPos, 3));
     g.setIndex(new THREE.BufferAttribute(s.meshIdx, 1));
-    g.setAttribute('aT', new THREE.BufferAttribute(s.paintT, 1));
+    const blank = new Float32Array(s.meshPos.length);
+    g.setAttribute('aPassT', new THREE.BufferAttribute(blank, 3));
+    g.setAttribute('aPassA', new THREE.BufferAttribute(blank, 3));
+    this.paint.clear();
+    this.paintShown = null;
     g.computeVertexNormals();
     g.computeBoundingSphere();
     this.radius = g.boundingSphere!.radius;
@@ -239,28 +248,24 @@ export class Viewer {
       polygonOffsetFactor: 1,
       polygonOffsetUnits: 1,
     });
-    // illustrative paint: each vertex knows when the spray reaches it
+    // Illustrative powder coat (see paint.ts): each vertex adds up the passes of the gun that have already
+    // happened. Powder only accumulates, up to full cover.
     material.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, this.paintUniforms);
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nattribute float aT;\nvarying float vT;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvT = aT;');
-      shader.fragmentShader = shader.fragmentShader
         .replace(
           '#include <common>',
-          '#include <common>\nuniform float uProgress;\nuniform float uPaint;\nuniform vec3 uPaintColor;\nuniform vec3 uFresh;\nvarying float vT;',
+          '#include <common>\nattribute vec3 aPassT;\nattribute vec3 aPassA;\nuniform float uProgress;\nuniform float uPassW;\nvarying float vPowder;',
         )
+        .replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\nvPowder = dot(aPassA, smoothstep(aPassT - uPassW, aPassT + uPassW, vec3(uProgress)));',
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform float uPaint;\nuniform vec3 uPaintColor;\nvarying float vPowder;')
         .replace(
           '#include <color_fragment>',
-          `#include <color_fragment>
-          float paintAge = uProgress - vT;
-          float painted = smoothstep(0.0, 0.004, paintAge) * uPaint;
-          float freshPaint = (1.0 - smoothstep(0.0, 0.03, paintAge)) * painted;
-          diffuseColor.rgb = mix(diffuseColor.rgb, uPaintColor, painted);`,
-        )
-        .replace(
-          '#include <emissivemap_fragment>',
-          '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uFresh * freshPaint * 0.55;',
+          '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, uPaintColor, clamp(vPowder, 0.0, 1.0) * uPaint);',
         );
     };
     // Draw order is fixed. Left to three.js, transparent objects are sorted by the depth of their centres, and
@@ -350,11 +355,6 @@ export class Viewer {
       }
     }
     this.source = source;
-    if (this.mesh && s && this.canPlay()) {
-      const attr = this.mesh.geometry.getAttribute('aT') as THREE.BufferAttribute;
-      attr.array = source === 'gt' ? s.paintTGt : s.paintT;
-      attr.needsUpdate = true;
-    }
     if (!this.canPlay()) {
       this.playing = false;
       this.paintOn = false;
@@ -596,6 +596,30 @@ export class Viewer {
     return { group, points, ticks, pieceU: new Float32Array(0), pieceId: new Uint8Array(0) };
   }
 
+  /** Puts the deposition of the current paths on the surface, computing it on first use. */
+  private showPaint() {
+    const s = this.sample;
+    if (!s || !this.mesh || this.paintShown === this.source) return;
+    let d = this.paint.get(this.source);
+    if (!d) {
+      const g = this.mesh.geometry;
+      const gt = this.source === 'gt';
+      d = deposit(
+        s.meshPos,
+        g.getAttribute('normal').array as Float32Array,
+        gt ? s.gt : s.path,
+        gt ? s.gtId : s.pathId,
+        gt ? s.gtU : s.pathU,
+        PAINT_RADIUS,
+      );
+      this.paint.set(this.source, d);
+    }
+    this.mesh.geometry.setAttribute('aPassT', new THREE.BufferAttribute(d.time, 3));
+    this.mesh.geometry.setAttribute('aPassA', new THREE.BufferAttribute(d.amount, 3));
+    this.paintUniforms.uPassW.value = d.halfWidth;
+    this.paintShown = this.source;
+  }
+
   private buildGun() {
     const metal = new THREE.MeshStandardMaterial({ color: 0xeef1f6, roughness: 0.3, metalness: 0.7 });
     const body = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.1, 24), metal);
@@ -828,6 +852,7 @@ export class Viewer {
     }
     this.paintUniforms.uProgress.value = u;
     if (!this.canPlay()) return;
+    if (this.paintOn) this.showPaint();
 
     // spray gun pose
     const p = this.source === 'pred' ? s.path : s.gt;

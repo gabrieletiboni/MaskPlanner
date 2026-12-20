@@ -47,9 +47,6 @@ export interface Sample {
   meshPos: Float32Array;
   meshIdx: Uint16Array | Uint32Array;
   pc: Float32Array;
-  /** per mesh vertex, normalised time at which the predicted paths reach it (>1 = never) */
-  paintT: Float32Array;
-  paintTGt: Float32Array;
   path: Float32Array; // P x 6 (xyz + unit spray direction)
   pathId: Uint8Array;
   /** normalised playback time of every waypoint, ascending */
@@ -156,8 +153,6 @@ function parse(buf: ArrayBuffer): Sample {
     meshPos: f('mesh_pos')!,
     meshIdx: raw('mesh_idx') as Uint16Array | Uint32Array,
     pc: f('pc')!,
-    paintT: t('paint_t'),
-    paintTGt: t('paint_t_gt'),
     path: f('path')!,
     pathId: raw('path_id') as Uint8Array,
     pathU: t('path_u'),

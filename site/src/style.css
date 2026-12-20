@@ -398,8 +398,13 @@ h1 {
 .actions {
   margin-top: 30px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
+}
+
+.actions .btn {
+  height: 38px;
+  padding: 0 15px;
+  font-size: 14px;
 }
 
 .scroll-cue {
@@ -1278,6 +1283,10 @@ code {
   }
   .scroll-cue {
     margin-top: 28px;
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
   }
   .stage-hud {
     inset: auto 12px 10px 12px;

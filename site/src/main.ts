@@ -372,8 +372,10 @@ async function initExplorer(manifest: Manifest) {
     else viewer.play();
   });
   scrub.addEventListener('input', () => {
+    // read the slider first: pausing reports the old progress, which would move it back when it has no focus
+    const u = Number(scrub.value) / 1000;
     viewer.pause();
-    viewer.seek(Number(scrub.value) / 1000);
+    viewer.seek(u);
   });
   viewer.onProgress = (u, playing) => {
     playBtn.classList.toggle('playing', playing);

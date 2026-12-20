@@ -47,7 +47,6 @@
        "length_m": 84.23
       }
      },
-     "paint_reach": 1.0,
      "n_paths": 6,
      "n_paths_gt": 6,
      "n_waypoints": 5151,
@@ -65,7 +64,7 @@
      "N": 6,
      "n_kept": 774,
      "n_masks_conf": 6,
-     "bytes": 1251496,
+     "bytes": 1090576,
      "tag": "figure"
     },
     {
@@ -109,7 +108,6 @@
        "length_m": 71.87
       }
      },
-     "paint_reach": 1.0,
      "n_paths": 6,
      "n_paths_gt": 6,
      "n_waypoints": 4676,
@@ -127,7 +125,7 @@
      "N": 6,
      "n_kept": 740,
      "n_masks_conf": 6,
-     "bytes": 1159620,
+     "bytes": 1011620,
      "tag": "robot"
     },
     {
@@ -171,7 +169,6 @@
        "length_m": 51.15
       }
      },
-     "paint_reach": 1.0,
      "n_paths": 6,
      "n_paths_gt": 6,
      "n_waypoints": 2941,
@@ -189,7 +186,7 @@
      "N": 6,
      "n_kept": 515,
      "n_masks_conf": 6,
-     "bytes": 696676
+     "bytes": 618144
     },
     {
      "name": "2723_cube_1000_1438_1395",
@@ -232,7 +229,6 @@
        "length_m": 110.76
       }
      },
-     "paint_reach": 0.972,
      "n_paths": 6,
      "n_paths_gt": 6,
      "n_waypoints": 6341,
@@ -250,7 +246,7 @@
      "N": 6,
      "n_kept": 905,
      "n_masks_conf": 6,
-     "bytes": 1383436
+     "bytes": 1211196
     },
     {
      "name": "138_cube_1000_1495_579",
@@ -293,7 +289,6 @@
        "length_m": 77.66
       }
      },
-     "paint_reach": 0.996,
      "n_paths": 6,
      "n_paths_gt": 6,
      "n_waypoints": 4241,
@@ -311,7 +306,7 @@
      "N": 6,
      "n_kept": 656,
      "n_masks_conf": 6,
-     "bytes": 1113456
+     "bytes": 970608
     },
     {
      "name": "2186_cube_1001_1038_1096",
@@ -354,7 +349,6 @@
        "length_m": 84.11
       }
      },
-     "paint_reach": 1.0,
      "n_paths": 6,
      "n_paths_gt": 6,
      "n_waypoints": 4781,
@@ -372,7 +366,7 @@
      "N": 6,
      "n_kept": 778,
      "n_masks_conf": 6,
-     "bytes": 1159792
+     "bytes": 1012416
     },
     {
      "name": "167_cube_1001_1459_988",
@@ -415,7 +409,6 @@
        "length_m": 95.81
       }
      },
-     "paint_reach": 1.0,
      "n_paths": 6,
      "n_paths_gt": 6,
      "n_waypoints": 5511,
@@ -433,7 +426,7 @@
      "N": 6,
      "n_kept": 800,
      "n_masks_conf": 6,
-     "bytes": 1140756
+     "bytes": 1002044
     },
     {
      "name": "2299_cube_1001_1182_672",
@@ -476,7 +469,6 @@
        "length_m": 65.65
       }
      },
-     "paint_reach": 0.99,
      "n_paths": 6,
      "n_paths_gt": 6,
      "n_waypoints": 3911,
@@ -494,7 +486,7 @@
      "N": 6,
      "n_kept": 692,
      "n_masks_conf": 6,
-     "bytes": 1022200
+     "bytes": 892792
     }
    ]
   },
@@ -545,7 +537,6 @@
        "length_m": 41.98
       }
      },
-     "paint_reach": 1.0,
      "n_paths": 14,
      "n_paths_gt": 14,
      "n_waypoints": 2224,
@@ -563,7 +554,7 @@
      "N": 22,
      "n_kept": 342,
      "n_masks_conf": 14,
-     "bytes": 584512,
+     "bytes": 511876,
      "tag": "figure"
     },
     {
@@ -607,7 +598,6 @@
        "length_m": 18.4
       }
      },
-     "paint_reach": 1.0,
      "n_paths": 14,
      "n_paths_gt": 14,
      "n_waypoints": 1064,
@@ -625,7 +615,7 @@
      "N": 22,
      "n_kept": 189,
      "n_masks_conf": 14,
-     "bytes": 284740,
+     "bytes": 256904,
      "tag": "robot"
     },
     {
@@ -669,7 +659,6 @@
        "length_m": 32.64
       }
      },
-     "paint_reach": 0.999,
      "n_paths": 14,
      "n_paths_gt": 14,
      "n_waypoints": 1674,
@@ -687,7 +676,7 @@
      "N": 22,
      "n_kept": 312,
      "n_masks_conf": 14,
-     "bytes": 435736
+     "bytes": 385624
     },
     {
      "name": "170_wr1fr_1",
@@ -730,7 +719,6 @@
        "length_m": 10.45
       }
      },
-     "paint_reach": 1.0,
      "n_paths": 10,
      "n_paths_gt": 10,
      "n_waypoints": 595,
@@ -748,7 +736,7 @@
      "N": 22,
      "n_kept": 117,
      "n_masks_conf": 10,
-     "bytes": 218864
+     "bytes": 199096
     },
     {
      "name": "855_wr1fr_1",
@@ -791,7 +779,6 @@
        "length_m": 21.29
       }
      },
-     "paint_reach": 0.997,
      "n_paths": 7,
      "n_paths_gt": 7,
      "n_waypoints": 922,
@@ -809,7 +796,7 @@
      "N": 22,
      "n_kept": 187,
      "n_masks_conf": 7,
-     "bytes": 275168
+     "bytes": 248092
     },
     {
      "name": "889_wr1fr_1",
@@ -852,7 +839,6 @@
        "length_m": 35.6
       }
      },
-     "paint_reach": 1.0,
      "n_paths": 7,
      "n_paths_gt": 7,
      "n_waypoints": 1597,
@@ -870,7 +856,7 @@
      "N": 22,
      "n_kept": 291,
      "n_masks_conf": 7,
-     "bytes": 457284
+     "bytes": 402476
     },
     {
      "name": "201_wr1fr_1",
@@ -913,7 +899,6 @@
        "length_m": 21.83
       }
      },
-     "paint_reach": 1.0,
      "n_paths": 22,
      "n_paths_gt": 22,
      "n_waypoints": 1457,
@@ -931,7 +916,7 @@
      "N": 22,
      "n_kept": 267,
      "n_masks_conf": 22,
-     "bytes": 344724
+     "bytes": 309120
     },
     {
      "name": "924_wr1fr_1",
@@ -974,7 +959,6 @@
        "length_m": 30.49
       }
      },
-     "paint_reach": 0.998,
      "n_paths": 10,
      "n_paths_gt": 10,
      "n_waypoints": 1385,
@@ -992,7 +976,7 @@
      "N": 22,
      "n_kept": 242,
      "n_masks_conf": 10,
-     "bytes": 431724
+     "bytes": 380188
     }
    ]
   },
@@ -1048,7 +1032,6 @@
       -0.115,
       0.342
      ],
-     "paint_reach": 1.0,
      "n_paths": 17,
      "n_paths_gt": 17,
      "n_waypoints": 5887,
@@ -1066,7 +1049,7 @@
      "N": 41,
      "n_kept": 846,
      "n_masks_conf": 17,
-     "bytes": 742684,
+     "bytes": 687412,
      "tag": "figure"
     },
     {
@@ -1115,7 +1098,6 @@
       -0.115,
       0.342
      ],
-     "paint_reach": 1.0,
      "n_paths": 11,
      "n_paths_gt": 11,
      "n_waypoints": 3831,
@@ -1133,7 +1115,7 @@
      "N": 41,
      "n_kept": 596,
      "n_masks_conf": 11,
-     "bytes": 585864
+     "bytes": 544024
     },
     {
      "name": "box_h750_w500_d150.0_sh2.0_sv1.0",
@@ -1181,7 +1163,6 @@
       -0.115,
       0.342
      ],
-     "paint_reach": 1.0,
      "n_paths": 17,
      "n_paths_gt": 17,
      "n_waypoints": 4412,
@@ -1199,7 +1180,7 @@
      "N": 41,
      "n_kept": 761,
      "n_masks_conf": 17,
-     "bytes": 585536
+     "bytes": 548588
     },
     {
      "name": "box_h325_w500_d150.0_sh2.0_sv1.0",
@@ -1247,7 +1228,6 @@
       -0.115,
       0.342
      ],
-     "paint_reach": 1.0,
      "n_paths": 17,
      "n_paths_gt": 17,
      "n_waypoints": 2632,
@@ -1265,7 +1245,7 @@
      "N": 41,
      "n_kept": 546,
      "n_masks_conf": 17,
-     "bytes": 444492
+     "bytes": 419968
     },
     {
      "name": "box_h790_w500_d380.0_sh1.0_sv2.0",
@@ -1313,7 +1293,6 @@
       -0.115,
       0.342
      ],
-     "paint_reach": 1.0,
      "n_paths": 17,
      "n_paths_gt": 17,
      "n_waypoints": 6432,
@@ -1331,7 +1310,7 @@
      "N": 41,
      "n_kept": 869,
      "n_masks_conf": 17,
-     "bytes": 814616
+     "bytes": 750268
     },
     {
      "name": "box_h500_w500_d200.0_sh1.0_sv2.0",
@@ -1379,7 +1358,6 @@
       -0.115,
       0.342
      ],
-     "paint_reach": 1.0,
      "n_paths": 17,
      "n_paths_gt": 17,
      "n_waypoints": 3767,
@@ -1397,7 +1375,7 @@
      "N": 41,
      "n_kept": 589,
      "n_masks_conf": 17,
-     "bytes": 559488
+     "bytes": 522060
     },
     {
      "name": "box_h310_w500_d290.0_sh1.0_sv1.0",
@@ -1445,7 +1423,6 @@
       -0.115,
       0.342
      ],
-     "paint_reach": 1.0,
      "n_paths": 11,
      "n_paths_gt": 11,
      "n_waypoints": 2861,
@@ -1463,7 +1440,7 @@
      "N": 41,
      "n_kept": 485,
      "n_masks_conf": 11,
-     "bytes": 492216
+     "bytes": 460232
     },
     {
      "name": "box_h675_w500_d275.0_sh2.0_sv2.0",
@@ -1511,7 +1488,6 @@
       -0.115,
       0.342
      ],
-     "paint_reach": 1.0,
      "n_paths": 29,
      "n_paths_gt": 29,
      "n_waypoints": 6264,
@@ -1529,7 +1505,7 @@
      "N": 41,
      "n_kept": 916,
      "n_masks_conf": 29,
-     "bytes": 704732
+     "bytes": 659560
     }
    ]
   },
@@ -1585,7 +1561,6 @@
       -0.091,
       0.669
      ],
-     "paint_reach": 0.986,
      "n_paths": 15,
      "n_paths_gt": 15,
      "n_waypoints": 5270,
@@ -1603,7 +1578,7 @@
      "N": 33,
      "n_kept": 1158,
      "n_masks_conf": 15,
-     "bytes": 1349488,
+     "bytes": 1186760,
      "tag": "figure"
     },
     {
@@ -1652,7 +1627,6 @@
       -0.091,
       0.669
      ],
-     "paint_reach": 0.956,
      "n_paths": 15,
      "n_paths_gt": 14,
      "n_waypoints": 2420,
@@ -1670,7 +1644,7 @@
      "N": 33,
      "n_kept": 995,
      "n_masks_conf": 15,
-     "bytes": 1107408
+     "bytes": 968116
     },
     {
      "name": "bieffebicl089v1",
@@ -1718,7 +1692,6 @@
       -0.091,
       0.669
      ],
-     "paint_reach": 0.741,
      "n_paths": 13,
      "n_paths_gt": 12,
      "n_waypoints": 4663,
@@ -1736,7 +1709,7 @@
      "N": 33,
      "n_kept": 1243,
      "n_masks_conf": 13,
-     "bytes": 1192340
+     "bytes": 1056244
     },
     {
      "name": "giorgettipcsv1",
@@ -1784,7 +1757,6 @@
       -0.091,
       -0.669
      ],
-     "paint_reach": 0.872,
      "n_paths": 18,
      "n_paths_gt": 23,
      "n_waypoints": 3178,
@@ -1802,7 +1774,7 @@
      "N": 33,
      "n_kept": 1145,
      "n_masks_conf": 21,
-     "bytes": 964484
+     "bytes": 862420
     },
     {
      "name": "spbrembocr3v",
@@ -1850,7 +1822,6 @@
       -0.113,
       0.375
      ],
-     "paint_reach": 0.891,
      "n_paths": 13,
      "n_paths_gt": 13,
      "n_waypoints": 3258,
@@ -1868,7 +1839,7 @@
      "N": 33,
      "n_kept": 1080,
      "n_masks_conf": 13,
-     "bytes": 1118064
+     "bytes": 985564
     },
     {
      "name": "spoegcr3gv",
@@ -1916,7 +1887,6 @@
       -0.113,
       0.375
      ],
-     "paint_reach": 0.991,
      "n_paths": 12,
      "n_paths_gt": 13,
      "n_waypoints": 3017,
@@ -1934,7 +1904,7 @@
      "N": 33,
      "n_kept": 893,
      "n_masks_conf": 12,
-     "bytes": 1028000
+     "bytes": 904888
     },
     {
      "name": "sptbvcl5",
@@ -1982,7 +1952,6 @@
       -0.091,
       0.669
      ],
-     "paint_reach": 0.964,
      "n_paths": 12,
      "n_paths_gt": 15,
      "n_waypoints": 1867,
@@ -2000,7 +1969,7 @@
      "N": 33,
      "n_kept": 720,
      "n_masks_conf": 12,
-     "bytes": 927688
+     "bytes": 813312
     },
     {
      "name": "berardicl013",
@@ -2048,7 +2017,6 @@
       -0.091,
       0.669
      ],
-     "paint_reach": 0.931,
      "n_paths": 17,
      "n_paths_gt": 15,
      "n_waypoints": 3247,
@@ -2066,7 +2034,7 @@
      "N": 33,
      "n_kept": 968,
      "n_masks_conf": 17,
-     "bytes": 1204996
+     "bytes": 1054916
     }
    ]
   }
@@ -2118,7 +2086,6 @@
     -0.113,
     -0.375
    ],
-   "paint_reach": 0.482,
    "n_paths": 8,
    "n_paths_gt": 11,
    "n_waypoints": 1513,
@@ -2136,7 +2103,7 @@
    "N": 33,
    "n_kept": 1171,
    "n_masks_conf": 8,
-   "bytes": 1262528,
+   "bytes": 1094152,
    "note": "Paths wander across both compartments instead of sweeping each one in a regular raster."
   },
   {
@@ -2185,7 +2152,6 @@
     -0.113,
     0.375
    ],
-   "paint_reach": 0.393,
    "n_paths": 12,
    "n_paths_gt": 19,
    "n_waypoints": 2012,
@@ -2203,7 +2169,7 @@
    "N": 33,
    "n_kept": 1300,
    "n_masks_conf": 14,
-   "bytes": 1300616,
+   "bytes": 1128920,
    "note": "The expert sweeps every wall in a regular raster. The predicted paths are irregular and far fewer."
   },
   {
@@ -2247,7 +2213,6 @@
      "length_m": 16.09
     }
    },
-   "paint_reach": 1.0,
    "n_paths": 13,
    "n_paths_gt": 10,
    "n_waypoints": 1083,
@@ -2265,7 +2230,7 @@
    "N": 22,
    "n_kept": 226,
    "n_masks_conf": 13,
-   "bytes": 250044,
+   "bytes": 226912,
    "note": "The outer frame is right. Inside the two slots the paths tangle, and three extra ones appear."
   },
   {
@@ -2309,7 +2274,6 @@
      "length_m": 13.26
     }
    },
-   "paint_reach": 0.998,
    "n_paths": 21,
    "n_paths_gt": 18,
    "n_waypoints": 1131,
@@ -2327,7 +2291,7 @@
    "N": 22,
    "n_kept": 230,
    "n_masks_conf": 21,
-   "bytes": 277584,
+   "bytes": 250780,
    "note": "Six panes. Some paths run straight across neighbouring panes, and three extra ones appear."
   }
  ],
