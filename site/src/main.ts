@@ -43,6 +43,30 @@ function tensorHtml(stage: Stage | 'hero', s: Sample): string {
   }
 }
 
+/** The methods MaskPlanner is compared with in the paper. Only their final output is stored. */
+const METHODS: Record<string, { name: string; note: string }> = {
+  segwise: {
+    name: 'MaskPlanner without AP2S',
+    note: 'MaskPlanner trained without the Asymmetric Point-to-Segment curriculum.',
+  },
+  pointwise: {
+    name: 'Point-wise',
+    note: 'Predicts single poses instead of segments. Masks group them, but single poses carry no direction to follow, so they stay an unordered set.',
+  },
+  autoreg: {
+    name: 'Autoregressive',
+    note: 'Predicts where each path starts, then unrolls it one step at a time.',
+  },
+  pathwise: {
+    name: 'Path-wise',
+    note: 'Predicts every path directly, as one sequence of poses of bounded length.',
+  },
+};
+const TAGS: Record<string, { chip: string; title: string }> = {
+  figure: { chip: 'Paper', title: "object of the paper's figure" },
+  robot: { chip: 'Robot', title: 'painted on the real robot' },
+};
+
 const tooltip = $('tooltip');
 
 function showTooltip(html: string, x: number, y: number) {
@@ -79,8 +103,9 @@ function hoverHtml(h: NonNullable<Hover>, s: Sample, stage: Stage): string {
       <div class="tt-foot">position in mm, spray direction as a unit vector</div>`;
   }
   if (h.kind === 'path') {
-    const pts = h.source === 'pred' ? s.path : s.gt;
-    const ids = h.source === 'pred' ? s.pathId : s.gtId;
+    const other = s.methods[h.source];
+    const pts = other ? other.p : h.source === 'pred' ? s.path : s.gt;
+    const ids = other ? other.id : h.source === 'pred' ? s.pathId : s.gtId;
     let n = 0;
     let len = 0;
     for (let i = 0; i < ids.length; i++) {
@@ -91,7 +116,7 @@ function hoverHtml(h: NonNullable<Hover>, s: Sample, stage: Stage): string {
       }
     }
     return `
-      <div class="tt-title"><span class="swatch" style="background:${pathCss(h.index)}"></span>${h.source === 'pred' ? 'Predicted' : 'Expert'} path ${h.index + 1}</div>
+      <div class="tt-title"><span class="swatch" style="background:${pathCss(h.index)}"></span>${other ? METHODS[h.source].name : h.source === 'pred' ? 'Predicted' : 'Expert'} path ${h.index + 1}</div>
       <div class="tt-sub">${fmt(n)} waypoints × 6 values · ${((len * mm) / 1000).toFixed(2)} m</div>`;
   }
   return '';
@@ -194,21 +219,46 @@ async function initExplorer(manifest: Manifest) {
   let token = 0;
 
   const setStageUi = bindSegmented($('ex-stage'), (v) => applyStage(v as Stage));
-  const setSourceUi = bindSegmented($('ex-source'), (v) => {
+  const sourceButtons = [...$('ex-source').querySelectorAll('button')];
+  let source: Source = 'pred';
+  const setSourceUi = bindSegmented($('ex-source'), (v) => applySource(v));
+
+  function applySource(next: Source) {
+    if (!current) return;
+    if (next !== 'pred' && next !== 'gt' && !current.meta.methods?.[next]) next = 'pred';
+    source = next;
     viewer.reset();
-    viewer.setSource(v as Source);
-    setSourceUi(v);
-  });
+    viewer.setSource(source);
+    setSourceUi(source);
+    const other = METHODS[source];
+    $('ex-transport').style.display = other ? 'none' : '';
+    $('ex-method-note').hidden = !other;
+    $('ex-method-note').textContent = other?.note ?? '';
+    renderStats(current.meta);
+    if (stage === 'paths') tensor.innerHTML = pathsTensor(current);
+    tooltip.hidden = true;
+  }
+
+  function pathsTensor(s: Sample) {
+    const m = s.meta.methods?.[source];
+    if (source === 'gt') return `Expert<span class="dim">${s.meta.n_paths_gt} paths, ${fmt(s.gtId.length)} waypoints × 6 values</span>`;
+    if (!m) return tensorHtml('paths', s);
+    return m.ordered
+      ? `${METHODS[source].name}<span class="dim">${m.n_paths} paths, ${fmt(m.n_waypoints)} waypoints × 6 values</span>`
+      : `${METHODS[source].name}<span class="dim">${fmt(m.n_waypoints)} poses × 6 values, in ${m.n_paths} groups</span>`;
+  }
 
   function applyStage(next: Stage) {
     if (!current) return;
     if (!current.meta.stages && next !== 'cloud' && next !== 'paths') next = 'paths';
     stage = next;
+    // the intermediate outputs belong to MaskPlanner
+    if (stage !== 'paths' && METHODS[source]) applySource('pred');
     viewer.reset();
     viewer.setStage(stage);
     viewer.setHighlightMask(null);
     setStageUi(stage);
-    tensor.innerHTML = tensorHtml(stage, current);
+    tensor.innerHTML = stage === 'paths' ? pathsTensor(current) : tensorHtml(stage, current);
     matrix.setVisible(stage === 'masks' || stage === 'filter');
     $('ex-paths-block').style.display = stage === 'paths' ? '' : 'none';
     tooltip.hidden = true;
@@ -220,16 +270,34 @@ async function initExplorer(manifest: Manifest) {
       .sort((a, b) => b - a)
       .map((v) => (v / 1000).toFixed(2))
       .join(' × ');
-    const items: [string, string][] = [
-      ['Predicted paths', `${m.n_paths} <small>expert ${m.n_paths_gt}</small>`],
-      ['Path length', `${m.length_m.toFixed(1)} <small>m</small>`],
-      ['Mean gap to expert', `${m.chamfer_mm.toFixed(0)} <small>mm</small>`],
-      m.inference_ms
-        ? ['Forward pass', `${m.inference_ms.toFixed(0)} <small>ms, laptop CPU</small>`]
-        : ['Waypoints', fmt(m.n_waypoints)],
-    ];
+    const other = m.methods?.[source];
+    let items: [string, string][];
+    if (other) {
+      items = [
+        [other.ordered ? 'Predicted paths' : 'Pose groups', `${other.n_paths} <small>expert ${m.n_paths_gt}</small>`],
+        other.length_m != null
+          ? ['Path length', `${other.length_m.toFixed(1)} <small>m</small>`]
+          : ['Predicted poses', fmt(other.n_waypoints)],
+        ['Mean gap to expert', `${other.chamfer_mm.toFixed(0)} <small>mm</small>`],
+        ['Training run', `<span class="run">${other.model}</span>`],
+      ];
+    } else if (source === 'gt') {
+      items = [
+        ['Expert paths', `${m.n_paths_gt}`],
+        ['Path length', `${m.length_gt_m.toFixed(1)} <small>m</small>`],
+      ];
+    } else {
+      items = [
+        ['Predicted paths', `${m.n_paths} <small>expert ${m.n_paths_gt}</small>`],
+        ['Path length', `${m.length_m.toFixed(1)} <small>m</small>`],
+        ['Mean gap to expert', `${m.chamfer_mm.toFixed(0)} <small>mm</small>`],
+        m.inference_ms
+          ? ['Forward pass', `${m.inference_ms.toFixed(0)} <small>ms, laptop CPU</small>`]
+          : ['Waypoints', fmt(m.n_waypoints)],
+      ];
+    }
     $('ex-stats').innerHTML = items.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-    $('ex-title').textContent = `${singular(category.label)} · unseen test object`;
+    $('ex-title').textContent = `${singular(category.label)} · ${m.tag ? TAGS[m.tag].title : 'unseen test object'}`;
     $('ex-sub').textContent = `${size} m`;
   }
 
@@ -237,20 +305,22 @@ async function initExplorer(manifest: Manifest) {
     const mine = ++token;
     [...thumbs.children].forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.name === entry.name)));
     loading.hidden = false;
+    source = 'pred';
     renderStats(entry);
     try {
       const s = await loadSample(entry.category, entry.name);
       if (mine !== token) return;
       current = s;
-      viewer.reset();
-      viewer.setSource('pred');
-      setSourceUi('pred');
+      s.meta.tag = entry.tag;
       viewer.setSample(s);
       matrix.setSample(s);
       stageButtons.forEach((b) => {
         b.disabled = !s.meta.stages && !['cloud', 'paths'].includes(b.dataset.value!);
       });
-      $('ex-stage-note').hidden = s.meta.stages;
+      sourceButtons.forEach((b) => {
+        b.hidden = !!METHODS[b.dataset.value!] && !s.meta.methods?.[b.dataset.value!];
+      });
+      applySource('pred');
       applyStage(stage);
     } catch {
       if (mine === token) loading.textContent = 'This object could not be loaded. Check your connection and try again.';
@@ -275,6 +345,12 @@ async function initExplorer(manifest: Manifest) {
       img.alt = '';
       img.loading = 'lazy';
       b.append(img);
+      if (entry.tag) {
+        const chip = document.createElement('span');
+        chip.textContent = TAGS[entry.tag].chip;
+        b.append(chip);
+        b.setAttribute('aria-label', `${singular(category.label)} ${i + 1}, ${TAGS[entry.tag].title}`);
+      }
       b.addEventListener('click', () => select(entry));
       thumbs.append(b);
     });
@@ -334,6 +410,76 @@ async function initExplorer(manifest: Manifest) {
   return viewer;
 }
 
+// ---------------------------------------------------------------- limitations
+
+function initLimits(manifest: Manifest) {
+  const section = $('limits');
+  const entries = manifest.limits ?? [];
+  if (!entries.length) return void (section.hidden = true);
+  const cards = $('limit-cards');
+  const loading = $('limits-loading');
+  let viewer: Viewer | null = null;
+  let token = 0;
+  let pending = entries[0];
+  const setSourceUi = bindSegmented($('limits-source'), (v) => {
+    viewer?.reset();
+    viewer?.setSource(v);
+    setSourceUi(v);
+  });
+
+  async function select(entry: ManifestEntry) {
+    pending = entry;
+    [...cards.children].forEach((c) => c.setAttribute('aria-pressed', String((c as HTMLElement).dataset.name === entry.name)));
+    if (!viewer) return;
+    const mine = ++token;
+    loading.hidden = false;
+    try {
+      const s = await loadSample(entry.category, entry.name);
+      if (mine !== token) return;
+      viewer.setSample(s);
+      viewer.setStage('paths', false);
+      viewer.reset();
+      setSourceUi('pred');
+      loading.hidden = true;
+    } catch {
+      if (mine === token) loading.textContent = 'This object could not be loaded. Check your connection and try again.';
+    }
+  }
+
+  entries.forEach((entry) => {
+    const label = manifest.categories.find((c) => c.id === entry.category)?.label ?? '';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'limit-card';
+    b.dataset.name = entry.name;
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `
+      <img src="data/${entry.category}/${entry.name}.webp" alt="" loading="lazy" />
+      <div><b>${singular(label)}<span>${entry.n_paths} paths, expert ${entry.n_paths_gt}</span></b><p>${entry.note ?? ''}</p></div>`;
+    b.addEventListener('click', () => select(entry));
+    cards.append(b);
+  });
+  select(pending);
+
+  // the 3D view starts only when the section is near the screen
+  const io = new IntersectionObserver(
+    (es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      try {
+        viewer = new Viewer($('limits-viewer'), { interactive: true, hover: false });
+        viewer.setAutoRotate(!reducedMotion);
+        select(pending);
+      } catch {
+        loading.hidden = false;
+        loading.textContent = 'The 3D view could not start in this browser.';
+      }
+    },
+    { rootMargin: '600px 0px' },
+  );
+  io.observe(section);
+}
+
 // ---------------------------------------------------------------- page chrome
 
 function initChrome() {
@@ -385,6 +531,7 @@ async function main() {
   initStory(manifest).catch(() => {
     $('story-loading').textContent = 'The 3D view could not start in this browser.';
   });
+  initLimits(manifest);
   initExplorer(manifest).catch(() => {
     $('explore-loading').hidden = false;
     $('explore-loading').textContent = 'The 3D view could not start in this browser.';

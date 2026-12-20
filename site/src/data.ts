@@ -23,6 +23,23 @@ export interface SampleMeta {
   n_kept?: number;
   n_masks_conf?: number;
   bytes?: number;
+  /** final output of the other methods compared in the paper, keyed by method */
+  methods?: Record<string, MethodMeta>;
+  /** 'figure': object of the paper's qualitative figure; 'robot': painted on the real robot */
+  tag?: 'figure' | 'robot';
+  /** starting camera direction, when the default one would hide most paths */
+  view?: [number, number, number];
+  /** what goes wrong, for objects of the limitations section */
+  note?: string;
+}
+
+export interface MethodMeta {
+  model: string;
+  ordered: boolean;
+  n_paths: number;
+  n_waypoints: number;
+  chamfer_mm: number;
+  length_m?: number;
 }
 
 export interface Sample {
@@ -45,6 +62,7 @@ export interface Sample {
   segKept?: Uint8Array; // K
   maskProb?: Uint8Array; // N x K, 0..255
   maskConf?: Uint8Array; // N, 0..255
+  methods: Record<string, { p: Float32Array; id: Uint8Array }>;
 }
 
 export interface ManifestEntry extends SampleMeta {
@@ -54,6 +72,7 @@ export interface ManifestEntry extends SampleMeta {
 export interface Manifest {
   categories: { id: string; label: string; blurb: string; count: number; samples: ManifestEntry[] }[];
   story: { category: string; name: string };
+  limits: ManifestEntry[];
 }
 
 interface ArrayInfo {
@@ -127,7 +146,12 @@ function parse(buf: ArrayBuffer): Sample {
     return out;
   };
 
+  const methods: Sample['methods'] = {};
+  for (const key of Object.keys(header.meta.methods ?? {})) {
+    methods[key] = { p: f(`m_${key}`)!, id: raw(`m_${key}_id`) as Uint8Array };
+  }
   return {
+    methods,
     meta: header.meta,
     meshPos: f('mesh_pos')!,
     meshIdx: raw('mesh_idx') as Uint16Array | Uint32Array,

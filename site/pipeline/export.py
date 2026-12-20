@@ -1,20 +1,17 @@
 """Export samples to compact binaries for the website.
 
 usage: uv run python export.py <category> <name> [<name> ...]
-Writes ../MaskPlanner/site/public/data/<category>/<name>.bin
+Writes ../public/data/<category>/<name>.bin
 """
 import sys, os, json, pickle, glob
 import numpy as np, trimesh, fast_simplification
 from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORK = os.environ.get("MASKPLANNER_WORK", os.path.join(HERE, "work"))   # holds code/, zenodo/, pred/
+WORK = os.environ.get("MASKPLANNER_WORK", os.path.join(HERE, "work"))   # holds code/, zenodo/, runs/, pred_official/
 OUT = os.path.join(HERE, "..", "public", "data")
-# categories whose outputs come from the per-category run used in the paper (see from_run.py)
-PRED_DIR = {"windows-v2": "pred_official"}
-# folder with the final container predictions (containers-v2_{PRED,GT}_TNE34-S42_normals_postprocess*/<name>.txt)
-PHD = os.environ.get("CONTAINERS_PRED_DIR", os.path.join(WORK, "containers_pred"))
-S = 776.1721217165386     # joint-category scale factor (mm per normalized unit)
+PRED_DIR = "pred_official"   # outputs of the per-category runs used in the paper (see from_runs.py)
+S = 776.1721217165386     # mm per normalised unit in the exported files
 Q = 8000.0                # int16 quantisation: value = int / Q
 W_ORIENT = 0.25
 LAMBDA = 4
@@ -97,6 +94,27 @@ def paint_times(pts, nrm, p, u, radius):
     return ts if np.isfinite(ts).sum() >= 0.9 * np.isfinite(ta).sum() else ta
 
 
+# categories with paths inside the object: elevations (degrees) to try for the starting camera direction
+BEST_VIEW = {"containers-v2": [22, 42, 62, -22, -42, -62], "shelves-v2": [20]}
+DEFAULT_VIEW = np.array([0.74, -0.58, 0.34])
+
+
+def best_view(mv, mf, poses, elevations, n=400):
+    """Camera direction from which most waypoints are not hidden by the object, if clearly better than the default."""
+    rng = np.random.default_rng(0)
+    p = poses[rng.choice(len(poses), min(n, len(poses)), replace=False)]
+    start = p[:, :3] - p[:, 3:6] * 0.034
+    hit = trimesh.ray.ray_triangle.RayMeshIntersector(trimesh.Trimesh(mv, mf, process=False))
+    def seen(d):
+        d = d / np.linalg.norm(d)
+        return 1 - hit.intersects_any(start + d * 1e-3, np.tile(d, (len(start), 1))).mean()
+    cands = [DEFAULT_VIEW] + [np.array([np.cos(a) * np.cos(e), np.sin(a) * np.cos(e), np.sin(e)])
+                              for e in np.radians(elevations) for a in np.radians(np.arange(-38, 322, 45))]
+    scores = [seen(c) for c in cands]
+    i = int(np.argmax(scores))
+    return [round(float(x), 3) for x in cands[i]] if scores[i] > scores[0] + 0.08 else None
+
+
 def qt(t):
     out = np.full(len(t), 65535, dtype="<u2"); m = np.isfinite(t)
     out[m] = np.round(np.clip(t[m], 0, 1) * 65534).astype("<u2")
@@ -113,30 +131,34 @@ def export(cat, name):
     arrays = {}
     meta = {"name": name, "category": cat, "scale_mm": S, "q": Q}
 
-    pkl = os.path.join(WORK, PRED_DIR.get(cat, "pred"), cat, name + ".pkl")
-    if cat != "containers-v2":
-        d = pickle.load(open(pkl, "rb"))
-        seg = pose6(d["segments"].reshape(-1, LAMBDA, 6))
-        arrays["pc"] = q16(d["pc"])
-        arrays["seg"] = q16(seg)                                   # K x lambda x 6
-        arrays["seg_mask"] = d["mask_idx"].astype("u1")             # K  (argmax mask index, among confident masks)
-        arrays["seg_kept"] = d["kept"].astype("u1")                 # K
-        arrays["mask_prob"] = np.round(d["mask_probs"] * 255).astype("u1")   # N x K
-        arrays["mask_conf"] = np.round(d["mask_conf"] * 255).astype("u1")    # N
-        path, path_ids = pose6(d["path"]), relabel(d["path_ids"])
-        gt, gt_ids = pose6(d["gt"]), relabel(d["gt_ids"])
-        meta.update(model=d.get("run", "EBW7Q-S42"), stages=True, inference_ms=round(float(d["ms"]), 1))
-    else:
-        # official per-category run (TNE34-S42): only final paths are available locally
-        def load(kind, suffix=""):
-            a = np.loadtxt(os.path.join(PHD, f"containers-v2_{kind}_TNE34-S42_normals_postprocess{suffix}", name + ".txt"), delimiter=";", skiprows=1)
-            p = np.concatenate([(a[:, :3] - centroid) / S, unit(a[:, 3:6])], axis=1)
-            return p, relabel(a[:, 6])
-        path, path_ids = load("PRED")
-        gt, gt_ids = load("GT", "_Lambda4")
-        pts, _ = trimesh.sample.sample_surface(trimesh.Trimesh(mv, mf), 5120, seed=0)
-        arrays["pc"] = q16(pts)
-        meta.update(model="TNE34-S42", stages=False)
+    d = pickle.load(open(os.path.join(WORK, PRED_DIR, cat, name + ".pkl"), "rb"))
+    lam = int(d.get("lam", LAMBDA))
+    seg = pose6(d["segments"].reshape(-1, lam, 6))
+    arrays["pc"] = q16(d["pc"])
+    arrays["seg"] = q16(seg)                                   # K x lambda x 6
+    arrays["seg_mask"] = d["mask_idx"].astype("u1")             # K  (argmax mask index, among confident masks)
+    arrays["seg_kept"] = d["kept"].astype("u1")                 # K
+    arrays["mask_prob"] = np.round(d["mask_probs"] * 255).astype("u1")   # N x K
+    arrays["mask_conf"] = np.round(d["mask_conf"] * 255).astype("u1")    # N
+    path, path_ids = pose6(d["path"]), relabel(d["path_ids"])
+    gt, gt_ids = pose6(d["gt"]), relabel(d["gt_ids"])
+    meta.update(model=d["run"], stages=True)
+    if d.get("ms") is not None: meta["inference_ms"] = round(float(d["ms"]), 1)
+
+    # the other methods of the paper's comparison: final output only
+    meta["methods"] = {}
+    for key, m in d.get("methods", {}).items():
+        mp, mi = pose6(m["path"]), relabel(m["ids"])
+        o = np.argsort(mi, kind="stable"); mp, mi = mp[o], mi[o]
+        arrays["m_" + key] = q16(mp); arrays["m_" + key + "_id"] = mi.astype("u1")
+        info = dict(model=m["run"], ordered=bool(m["ordered"]), n_paths=int(mi.max() + 1), n_waypoints=int(len(mp)),
+                    chamfer_mm=round(float(m["cd"]), 1))
+        if m["ordered"]: info["length_m"] = round(path_length(mp, mi) * S / 1000, 2)
+        meta["methods"][key] = info
+
+    if cat in BEST_VIEW:
+        v = best_view(mv, mf, np.concatenate([path, gt]), BEST_VIEW[cat])
+        if v is not None: meta["view"] = v
 
     o = np.argsort(path_ids, kind="stable"); path, path_ids = path[o], path_ids[o]
     o = np.argsort(gt_ids, kind="stable"); gt, gt_ids = gt[o], gt_ids[o]
@@ -168,7 +190,7 @@ def export(cat, name):
                 bbox_mm=[round(float(x)) for x in (mv.max(0) - mv.min(0)) * S],
                 n_tris=int(len(mf)))
     if "seg" in arrays:
-        meta.update(K=int(arrays["seg"].shape[0]), lam=LAMBDA, N=int(arrays["mask_prob"].shape[0]),
+        meta.update(K=int(arrays["seg"].shape[0]), lam=lam, N=int(arrays["mask_prob"].shape[0]),
                     n_kept=int(arrays["seg_kept"].sum()), n_masks_conf=int((d["mask_conf"] >= 0.5).sum()))
 
     # pack: [u32 header length][header json][pad to 4][buffers, each 4-aligned]

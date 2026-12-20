@@ -25,8 +25,8 @@
     <link rel="shortcut icon" href="assets/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
     <link rel="manifest" href="assets/site.webmanifest" />
-    <script type="module" crossorigin src="./app/index-Dp5P_gvy.js"></script>
-    <link rel="stylesheet" crossorigin href="./app/index-DbvDjvJ9.css">
+    <script type="module" crossorigin src="./app/index-D60OHbXu.js"></script>
+    <link rel="stylesheet" crossorigin href="./app/index-4BPaAq0S.css">
   </head>
   <body>
     <header class="nav" id="nav">
@@ -35,6 +35,7 @@
         <a href="#method">Method</a>
         <a href="#explore">Explore</a>
         <a href="#results">Results</a>
+        <a href="#limits">Limits</a>
         <a href="#dataset">Dataset</a>
       </nav>
       <a class="btn btn-small" href="https://ieeexplore.ieee.org/abstract/document/11544114" target="_blank" rel="noopener">Paper</a>
@@ -72,6 +73,7 @@
               <a class="btn btn-primary" href="https://ieeexplore.ieee.org/abstract/document/11544114" target="_blank" rel="noopener">Paper</a>
               <a class="btn" href="https://arxiv.org/abs/2502.18745" target="_blank" rel="noopener">arXiv</a>
               <a class="btn" href="https://github.com/vandal-lab/MaskPlanner" target="_blank" rel="noopener">Code</a>
+              <a class="btn" href="#video">Video</a>
               <a class="btn" href="#dataset">Dataset</a>
               <a class="btn" href="#cite">Cite</a>
             </div>
@@ -126,6 +128,9 @@
               The result is a set of long 6-DoF paths: as many as the object needs, of any length, in no fixed order.
               Nothing in training rewards paint coverage; the network only imitates expert paths.
             </p>
+            <p class="hint">
+              These are the paths executed on the real robot for this window. <a href="#robot">See the footage</a>
+            </p>
             <div class="step-controls">
               <button class="btn btn-primary" id="story-play" type="button">Spray it</button>
               <div class="segmented" id="story-source" role="group" aria-label="Paths shown">
@@ -140,7 +145,10 @@
       <section class="section" id="explore">
         <div class="section-head">
           <h2>Explore predictions on unseen objects</h2>
-          <p>Every object below is from the test split. Drag to rotate, pinch to zoom.</p>
+          <p>
+            Test objects the models never saw, with the outputs of the models evaluated in the paper. Switch method to
+            compare MaskPlanner with the baselines. Drag to rotate, pinch to zoom.
+          </p>
         </div>
 
         <div class="explorer">
@@ -168,19 +176,20 @@
                 <button type="button" data-value="filter">Filtered</button>
                 <button type="button" data-value="paths">Paths</button>
               </div>
-              <p class="note" id="ex-stage-note" hidden>
-                Containers are the hardest category: the model sees only 70 of them in training. Its intermediate
-                outputs are not included here, so only the final paths are shown.
-              </p>
             </div>
 
             <div class="panel-block" id="ex-paths-block">
               <p class="label">Paths from</p>
-              <div class="segmented" id="ex-source" role="group" aria-label="Paths shown">
-                <button type="button" data-value="pred" aria-pressed="true">Prediction</button>
+              <div class="segmented segmented-wrap" id="ex-source" role="group" aria-label="Method shown">
+                <button type="button" data-value="pred" aria-pressed="true">MaskPlanner</button>
                 <button type="button" data-value="gt" aria-pressed="false">Expert</button>
+                <button type="button" data-value="segwise" aria-pressed="false">No AP2S</button>
+                <button type="button" data-value="pointwise" aria-pressed="false">Point-wise</button>
+                <button type="button" data-value="autoreg" aria-pressed="false">Autoregressive</button>
+                <button type="button" data-value="pathwise" aria-pressed="false">Path-wise</button>
               </div>
-              <div class="transport">
+              <p class="note" id="ex-method-note" hidden></p>
+              <div class="transport" id="ex-transport">
                 <button class="icon-btn" id="ex-play" type="button" aria-label="Play spray animation"></button>
                 <input id="ex-scrub" type="range" min="0" max="1000" value="1000" aria-label="Spray progress" />
               </div>
@@ -220,7 +229,7 @@
           </div>
         </div>
 
-        <h3>On a real robot</h3>
+        <h3 id="robot">On a real robot</h3>
         <p class="lead">
           Given only the object's point cloud, the predicted paths are kinematically and dynamically feasible, and the
           powder-coated result is indistinguishable from the one obtained with expert paths.
@@ -244,7 +253,8 @@
         <p class="lead">
           Compared with path-wise, autoregressive and point-wise baselines, and with an ablation that removes the
           Asymmetric Point-to-Segment curriculum, MaskPlanner stays closest to the expert in both local path structure
-          and number of paths.
+          and number of paths. The same comparison is interactive in the <a href="#explore">explorer</a>: pick an
+          object and switch method.
         </p>
         <figure class="paper-figure">
           <img src="assets/img/qualitative_results.png" alt="Predictions of MaskPlanner and four baselines next to the ground truth, for one test object per category" loading="lazy" />
@@ -255,12 +265,35 @@
           <figcaption>Simulated paint coverage on an unseen container. Yellow faces are covered.</figcaption>
         </figure>
 
-        <h3>Video</h3>
+        <h3 id="video">Video</h3>
         <figure class="video-main">
           <video controls preload="metadata" poster="assets/img/video_poster.jpg">
             <source src="assets/video/tro_video_final_v6_fullhd_60fps_OFFICIAL.mp4" type="video/mp4" />
           </video>
         </figure>
+      </section>
+
+      <section class="section" id="limits">
+        <div class="section-head">
+          <h2>Where it falls short</h2>
+          <p>
+            The same models, on test objects they handle badly. Containers are the hard case: real industrial parts
+            with only 70 examples to learn from.
+          </p>
+        </div>
+        <div class="limits">
+          <div class="limits-main">
+            <div class="viewer" id="limits-viewer" role="img" aria-label="Interactive 3D view of a failure case"></div>
+            <div class="limits-bar">
+              <div class="segmented" id="limits-source" role="group" aria-label="Paths shown">
+                <button type="button" data-value="pred" aria-pressed="true">Prediction</button>
+                <button type="button" data-value="gt" aria-pressed="false">Expert</button>
+              </div>
+            </div>
+            <div class="loading" id="limits-loading" hidden>Loading object</div>
+          </div>
+          <div class="limit-cards" id="limit-cards"></div>
+        </div>
       </section>
 
       <section class="section" id="dataset">
@@ -307,7 +340,8 @@
       <p class="fine">
         The paint shown in the 3D views is an illustration of where the spray reaches, not the simulator used for the
         coverage results in the paper. Paths are drawn a few centimetres off the surface so they stay visible.
-        The predictions shown in 3D are actual model outputs on test objects of the Extended PaintNet dataset.
+        Everything shown in 3D is the saved output of the models evaluated in the paper, on test objects of the
+        Extended PaintNet dataset.
       </p>
       <details class="ack">
         <summary>Acknowledgments</summary>

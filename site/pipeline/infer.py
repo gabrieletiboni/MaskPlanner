@@ -1,7 +1,9 @@
-"""Run the jointly-trained MaskPlanner checkpoint (EBW7Q-S42) on preprocessed PaintNet samples
-and export raw network outputs + every postprocessing stage.
+"""Run a MaskPlanner checkpoint on preprocessed PaintNet samples and store its outputs and timing.
 
-usage: uv run python infer.py <category> [max_samples]
+The website takes the network outputs from the files saved by the paper's training runs (from_runs.py).
+This script is only used to time the forward pass of those checkpoints:
+
+usage: MASKPLANNER_RUN=<run folder> MASKPLANNER_PRED=pred_rerun_timing uv run python infer.py <category> [max_samples]
 """
 import sys, os, glob, json, time, pickle
 HERE = os.path.dirname(os.path.abspath(__file__))

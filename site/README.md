@@ -22,7 +22,7 @@ To publish, commit the rebuilt `docs/` and push to `main`.
 | `index.html`, `src/` | page, styles and the 3D viewer |
 | `public/assets/` | videos, figures, icons (copied as-is to `docs/assets/`) |
 | `public/data/` | one binary file and one thumbnail per gallery object, plus `manifest.json` |
-| `scripts/` | `thumbs.mjs` (gallery thumbnails), `social.mjs` (link-preview image), `check.mjs` (smoke test of a served build). They need Chrome and a running dev or preview server. |
+| `scripts/` | `thumbs.mjs` (gallery thumbnails), `social.mjs` (link-preview image), `check.mjs` (smoke test of a served build), `shots.mjs`, `tour.mjs`, `one.mjs` (screenshots for review). They need Chrome and a running dev or preview server. |
 | `pipeline/` | Python scripts that produced `public/data/` |
 
 ## Regenerating the 3D data (optional)
@@ -30,30 +30,44 @@ To publish, commit the rebuilt `docs/` and push to `main`.
 The files in `public/data/` are committed, so this is only needed to change the gallery.
 
 1. Put the following in `site/pipeline/work/` (or point `MASKPLANNER_WORK` elsewhere):
-   - `code/`: a checkout of [vandal-lab/MaskPlanner](https://github.com/vandal-lab/MaskPlanner) with
-     `pretrained_models/EBW7Q-S42/` (joint cuboids + windows + shelves model);
+   - `code/`: a checkout of [vandal-lab/MaskPlanner](https://github.com/vandal-lab/MaskPlanner);
    - `zenodo/<category>.zip`: the category archives of the
      [Extended PaintNet dataset](https://zenodo.org/records/14967945);
-   - `containers_pred/`: final container predictions in offline format (or set `CONTAINERS_PRED_DIR`).
+   - `runs/<RUN>/`: the folders of the training runs listed below, each with `config.yaml` and the
+     `last_test_batch*.npy` files written at the end of training (and `last_checkpoint.pth` for timing).
 2. Run, from `site/pipeline/`:
 
 ```bash
 uv run python extract.py cuboids-v2          # per category: keeps only the test-split files
-uv run python infer.py cuboids-v2            # per category: runs the model, stores every intermediate output
-uv run python from_run.py work/runs/WM4RT-S82 windows-v2 1014.656   # paper run: saved outputs, 1014.656 mm per unit
-uv run python stats.py cuboids-v2 shelves-v2 && MASKPLANNER_PRED=pred_official uv run python stats.py windows-v2
+uv run python from_runs.py                   # converts the saved outputs of every run, all categories
 uv run python build_data.py                  # picks the gallery objects and writes ../public/data
 cd .. && npm run dev & node scripts/thumbs.mjs
 ```
 
-What the page shows, and how it was chosen:
+Optional, for the forward-pass time shown in the panel (run before `from_runs.py`):
+`MASKPLANNER_RUN=work/runs/<RUN> MASKPLANNER_PRED=pred_rerun_timing uv run python infer.py <category>`.
 
-- Windows: the raw test outputs saved by the windows model used for the paper's figures (run `WM4RT-S82`:
-  segments, masks, mask confidences), with the standard postprocessing run again by `from_run.py`. The first
-  object is the window of the paper's qualitative figures, the second the window painted on the real robot.
-- Cuboids and shelves: raw outputs of the joint checkpoint (`EBW7Q-S42`) on test objects, same postprocessing.
-- For each category, the remaining objects are picked automatically to cover different shapes, among the 80%
-  of test objects closest to the expert paths.
-- Containers: final paths only, from the container-only model evaluated in the paper.
+## What the page shows
+
+Everything in 3D comes from the test outputs saved by the training runs evaluated in the paper. Nothing is
+generated again by a model; for MaskPlanner only the standard postprocessing is run again on the saved
+segments, masks and confidences.
+
+| | Cuboids | Windows | Shelves | Containers |
+| --- | --- | --- | --- | --- |
+| MaskPlanner | O5OQ1-S80 | WM4RT-S82 | BKO0J-S83 | U1MIP-S82 |
+| MaskPlanner without AP2S | WZLHU-S29 | X2O41-S81 | V8C85-S28 | BVDZ5-S29 |
+| Point-wise | QQGMV-S82 | C8ERQ-S27 | OWMWG-S24 | 73ECH-S81 |
+| Autoregressive | H2WKL-S46 | VY9HX-S47 | YAI8W-S46 | ADMJF-S46 |
+| Path-wise | LB1W4-S42 | U5W6W-S42 | GHFT8-S42 | RW21Y-S42 |
+
+- Walkthrough and hero: window `101_wr1fr_1`, with the model whose paths were executed on the real robot
+  (`GZ9WH-S52`). The real-robot cuboid `232_cube_1000_719_1396` uses `JJ486-S52`.
+- First object of each category: the one in the paper's qualitative figure (test samples 10, 13, 13 and 10).
+- Remaining gallery objects: picked automatically to cover different shapes, among the 80% of test objects
+  closest to the expert paths. The limitations section shows hand-picked objects from the other end.
+- Baselines: final output only. The point-wise baseline predicts unordered poses, so it is drawn as points.
+- Each run uses its own normalisation (`utils/disk.py` in the code). `from_runs.py` converts positions to the
+  one of the public preprocessed files, 776.17 mm per unit.
 - The paint animation marks surface within reach of the spray cone. It is an illustration, not the paint
   simulator used for the coverage numbers in the paper.

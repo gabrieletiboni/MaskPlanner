@@ -6,11 +6,20 @@ expert paths, take the ones whose bounding boxes are most different from one ano
 """
 import os, json, glob, shutil
 import numpy as np
-from export import export, OUT, PHD, PRED_DIR, WORK
+from export import export, OUT, PRED_DIR, WORK
 PER_CAT = 8
-STORY = ("windows-v2", "774_wr1fr_1")   # object used by the guided walkthrough: the window of the paper's qualitative figures
-# always shown first: the paper's qualitative window and the window painted on the real robot
-PINNED = {"windows-v2": ["774_wr1fr_1", "101_wr1fr_1"]}
+STORY = ("windows-v2", "101_wr1fr_1")   # object of the guided walkthrough: the window painted on the real robot
+# always shown first: the objects of the paper's qualitative figure, then the ones painted on the real robot
+FIGURE = {"cuboids-v2": "2493_cube_1000_1423_899", "windows-v2": "774_wr1fr_1",
+          "shelves-v2": "box_h670_w500_d380.0_sh1.0_sv2.0", "containers-v2": "tiberinacl7ngi"}
+REAL = {"cuboids-v2": "232_cube_1000_719_1396", "windows-v2": "101_wr1fr_1"}
+# test objects where the official models visibly fail, for the limitations section
+LIMITS = [
+    ("containers-v2", "glomaxvdr002", "Paths wander across both compartments instead of sweeping each one in a regular raster."),
+    ("containers-v2", "spspanopt2", "The expert sweeps every wall in a regular raster. The predicted paths are irregular and far fewer."),
+    ("windows-v2", "267_wr1fr_1", "The outer frame is right. Inside the two slots the paths tangle, and three extra ones appear."),
+    ("windows-v2", "85_wr1fr_1", "Six panes. Some paths run straight across neighbouring panes, and three extra ones appear."),
+]
 CATS = [
     ("cuboids-v2", "Cuboids", "Boxes with raster-like paths on every face.", 1000),
     ("windows-v2", "Windows", "Frames with a varying number of shorter paths.", 1000),
@@ -30,25 +39,22 @@ def pick(rows, k):
 if __name__ == "__main__":
     manifest = {"categories": []}
     for cat, label, blurb, count in CATS:
-        if cat == "containers-v2":
-            import trimesh
-            from scipy.spatial import cKDTree
-            rows = []
-            for f in sorted(glob.glob(os.path.join(PHD, "containers-v2_PRED_TNE34-S42_normals_postprocess", "*.txt"))):
-                n = os.path.basename(f)[:-4]
-                a = np.loadtxt(f, delimiter=";", skiprows=1)[:, :3]
-                g = np.loadtxt(os.path.join(PHD, "containers-v2_GT_TNE34-S42_normals_postprocess_Lambda4", n + ".txt"), delimiter=";", skiprows=1)[:, :3]
-                cd = (cKDTree(g).query(a)[0].mean() + cKDTree(a).query(g)[0].mean()) / 2
-                rows.append(dict(name=n, cd=float(cd), ext=[float(x) for x in g.max(0) - g.min(0)]))
-        else:
-            rows = json.load(open(os.path.join(WORK, PRED_DIR.get(cat, "pred"), f"{cat}_stats.json")))
-        pinned = PINNED.get(cat, [])
-        names = pinned + [n for n in pick([r for r in rows if r["name"] not in pinned], PER_CAT) if n not in pinned][: PER_CAT - len(pinned)]
+        rows = json.load(open(os.path.join(WORK, PRED_DIR, f"{cat}_stats.json")))
+        pinned = [n for n in (FIGURE.get(cat), REAL.get(cat)) if n]
+        limits = [n for c, n, _ in LIMITS if c == cat]
+        names = pinned + [n for n in pick([r for r in rows if r["name"] not in pinned + limits], PER_CAT) if n not in pinned][: PER_CAT - len(pinned)]
         shutil.rmtree(os.path.join(OUT, cat), ignore_errors=True)
         samples = []
         for n in names:
-            m = export(cat, n); samples.append(m); print(cat, n, m["chamfer_mm"], m["n_paths"], m["n_paths_gt"], m["bytes"], flush=True)
+            m = export(cat, n)
+            if n == FIGURE.get(cat): m["tag"] = "figure"
+            if n == REAL.get(cat): m["tag"] = "robot"
+            samples.append(m); print(cat, n, m["model"], m["chamfer_mm"], m["n_paths"], m["n_paths_gt"], m["bytes"], flush=True)
         manifest["categories"].append(dict(id=cat, label=label, blurb=blurb, count=count, samples=samples))
+    manifest["limits"] = []
+    for cat, n, note in LIMITS:
+        m = export(cat, n); m["note"] = note; manifest["limits"].append(m)
+        print("limit", cat, n, m["chamfer_mm"], m["n_paths"], m["n_paths_gt"], flush=True)
     names = {c["id"]: [x["name"] for x in c["samples"]] for c in manifest["categories"]}
     cat, name = STORY
     manifest["story"] = {"category": cat, "name": name if name in names[cat] else names[cat][0]}

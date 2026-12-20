@@ -7,228 +7,494 @@
    "count": 1000,
    "samples": [
     {
-     "name": "2277_cube_1000_871_827",
+     "name": "2493_cube_1000_1423_899",
      "category": "cuboids-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "EBW7Q-S42",
+     "model": "O5OQ1-S80",
+     "stages": true,
+     "inference_ms": 52.4,
+     "methods": {
+      "segwise": {
+       "model": "WZLHU-S29",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 5136,
+       "chamfer_mm": 11.1,
+       "length_m": 91.26
+      },
+      "pointwise": {
+       "model": "QQGMV-S82",
+       "ordered": false,
+       "n_paths": 6,
+       "n_waypoints": 3000,
+       "chamfer_mm": 11.6
+      },
+      "autoreg": {
+       "model": "H2WKL-S46",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 2352,
+       "chamfer_mm": 29.2,
+       "length_m": 107.73
+      },
+      "pathwise": {
+       "model": "LB1W4-S42",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 2176,
+       "chamfer_mm": 24.4,
+       "length_m": 84.23
+      }
+     },
+     "paint_reach": 1.0,
+     "n_paths": 6,
+     "n_paths_gt": 6,
+     "n_waypoints": 5151,
+     "length_m": 91.36,
+     "length_gt_m": 95.7,
+     "chamfer_mm": 10.4,
+     "bbox_mm": [
+      1015,
+      1438,
+      914
+     ],
+     "n_tris": 80372,
+     "K": 999,
+     "lam": 4,
+     "N": 6,
+     "n_kept": 774,
+     "n_masks_conf": 6,
+     "bytes": 1251496,
+     "tag": "figure"
+    },
+    {
+     "name": "232_cube_1000_719_1396",
+     "category": "cuboids-v2",
+     "scale_mm": 776.1721217165386,
+     "q": 8000.0,
+     "model": "JJ486-S52",
+     "stages": true,
+     "inference_ms": 50.1,
+     "methods": {
+      "segwise": {
+       "model": "WZLHU-S29",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 4656,
+       "chamfer_mm": 11.4,
+       "length_m": 82.17
+      },
+      "pointwise": {
+       "model": "QQGMV-S82",
+       "ordered": false,
+       "n_paths": 6,
+       "n_waypoints": 3000,
+       "chamfer_mm": 13.1
+      },
+      "autoreg": {
+       "model": "H2WKL-S46",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 2228,
+       "chamfer_mm": 28.4,
+       "length_m": 102.22
+      },
+      "pathwise": {
+       "model": "LB1W4-S42",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 1964,
+       "chamfer_mm": 26.5,
+       "length_m": 71.87
+      }
+     },
+     "paint_reach": 1.0,
+     "n_paths": 6,
+     "n_paths_gt": 6,
+     "n_waypoints": 4676,
+     "length_m": 82.56,
+     "length_gt_m": 87.54,
+     "chamfer_mm": 11.0,
+     "bbox_mm": [
+      1015,
+      734,
+      1410
+     ],
+     "n_tris": 73910,
+     "K": 999,
+     "lam": 4,
+     "N": 6,
+     "n_kept": 740,
+     "n_masks_conf": 6,
+     "bytes": 1159620,
+     "tag": "robot"
+    },
+    {
+     "name": "2810_cube_1000_567_809",
+     "category": "cuboids-v2",
+     "scale_mm": 776.1721217165386,
+     "q": 8000.0,
+     "model": "O5OQ1-S80",
      "stages": true,
      "inference_ms": 54.9,
-     "paint_reach": 0.976,
+     "methods": {
+      "segwise": {
+       "model": "WZLHU-S29",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 2966,
+       "chamfer_mm": 13.6,
+       "length_m": 51.99
+      },
+      "pointwise": {
+       "model": "QQGMV-S82",
+       "ordered": false,
+       "n_paths": 6,
+       "n_waypoints": 3000,
+       "chamfer_mm": 14.5
+      },
+      "autoreg": {
+       "model": "H2WKL-S46",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 1392,
+       "chamfer_mm": 25.9,
+       "length_m": 63.83
+      },
+      "pathwise": {
+       "model": "LB1W4-S42",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 1209,
+       "chamfer_mm": 22.9,
+       "length_m": 51.15
+      }
+     },
+     "paint_reach": 1.0,
      "n_paths": 6,
      "n_paths_gt": 6,
-     "n_waypoints": 3931,
-     "length_m": 60.47,
-     "length_gt_m": 67.59,
-     "chamfer_mm": 15.5,
+     "n_waypoints": 2941,
+     "length_m": 51.37,
+     "length_gt_m": 54.97,
+     "chamfer_mm": 12.6,
      "bbox_mm": [
-      1010,
-      881,
-      837
+      1011,
+      577,
+      820
      ],
-     "n_tris": 47296,
-     "K": 1266,
+     "n_tris": 39178,
+     "K": 999,
      "lam": 4,
-     "N": 41,
-     "n_kept": 814,
+     "N": 6,
+     "n_kept": 515,
      "n_masks_conf": 6,
-     "bytes": 752440
+     "bytes": 696676
     },
     {
-     "name": "2693_cube_1001_1392_1464",
+     "name": "2723_cube_1000_1438_1395",
      "category": "cuboids-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "EBW7Q-S42",
+     "model": "O5OQ1-S80",
      "stages": true,
-     "inference_ms": 61.6,
-     "paint_reach": 0.979,
+     "inference_ms": 48.4,
+     "methods": {
+      "segwise": {
+       "model": "WZLHU-S29",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 6646,
+       "chamfer_mm": 12.5,
+       "length_m": 118.51
+      },
+      "pointwise": {
+       "model": "QQGMV-S82",
+       "ordered": false,
+       "n_paths": 6,
+       "n_waypoints": 3000,
+       "chamfer_mm": 15.7
+      },
+      "autoreg": {
+       "model": "H2WKL-S46",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 3308,
+       "chamfer_mm": 28.8,
+       "length_m": 152.28
+      },
+      "pathwise": {
+       "model": "LB1W4-S42",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 2829,
+       "chamfer_mm": 35.3,
+       "length_m": 110.76
+      }
+     },
+     "paint_reach": 0.972,
      "n_paths": 6,
      "n_paths_gt": 6,
-     "n_waypoints": 7326,
-     "length_m": 113.59,
-     "length_gt_m": 129.6,
-     "chamfer_mm": 19.2,
+     "n_waypoints": 6341,
+     "length_m": 112.93,
+     "length_gt_m": 125.69,
+     "chamfer_mm": 16.2,
      "bbox_mm": [
       1015,
-      1407,
-      1479
+      1452,
+      1410
      ],
-     "n_tris": 82518,
-     "K": 1266,
+     "n_tris": 86030,
+     "K": 999,
      "lam": 4,
-     "N": 41,
-     "n_kept": 1123,
+     "N": 6,
+     "n_kept": 905,
      "n_masks_conf": 6,
-     "bytes": 1214100
+     "bytes": 1383436
     },
     {
-     "name": "1421_cube_1001_1490_541",
+     "name": "138_cube_1000_1495_579",
      "category": "cuboids-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "EBW7Q-S42",
+     "model": "O5OQ1-S80",
      "stages": true,
-     "inference_ms": 60.4,
-     "paint_reach": 0.997,
+     "inference_ms": 47.8,
+     "methods": {
+      "segwise": {
+       "model": "WZLHU-S29",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 4301,
+       "chamfer_mm": 12.7,
+       "length_m": 76.22
+      },
+      "pointwise": {
+       "model": "QQGMV-S82",
+       "ordered": false,
+       "n_paths": 6,
+       "n_waypoints": 3000,
+       "chamfer_mm": 12.9
+      },
+      "autoreg": {
+       "model": "H2WKL-S46",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 2084,
+       "chamfer_mm": 27.1,
+       "length_m": 95.39
+      },
+      "pathwise": {
+       "model": "LB1W4-S42",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 1777,
+       "chamfer_mm": 19.9,
+       "length_m": 77.66
+      }
+     },
+     "paint_reach": 0.996,
      "n_paths": 6,
      "n_paths_gt": 6,
-     "n_waypoints": 4491,
-     "length_m": 69.38,
-     "length_gt_m": 75.18,
-     "chamfer_mm": 16.8,
+     "n_waypoints": 4241,
+     "length_m": 75.17,
+     "length_gt_m": 81.1,
+     "chamfer_mm": 14.0,
      "bbox_mm": [
       1016,
-      1505,
-      556
+      1511,
+      594
      ],
-     "n_tris": 68178,
-     "K": 1266,
+     "n_tris": 71336,
+     "K": 999,
      "lam": 4,
-     "N": 41,
-     "n_kept": 786,
+     "N": 6,
+     "n_kept": 656,
      "n_masks_conf": 6,
-     "bytes": 993380
+     "bytes": 1113456
     },
     {
-     "name": "1896_cube_1001_501_569",
+     "name": "2186_cube_1001_1038_1096",
      "category": "cuboids-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "EBW7Q-S42",
+     "model": "O5OQ1-S80",
      "stages": true,
-     "inference_ms": 58.1,
+     "inference_ms": 48.1,
+     "methods": {
+      "segwise": {
+       "model": "WZLHU-S29",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 4766,
+       "chamfer_mm": 13.5,
+       "length_m": 84.53
+      },
+      "pointwise": {
+       "model": "QQGMV-S82",
+       "ordered": false,
+       "n_paths": 6,
+       "n_waypoints": 3000,
+       "chamfer_mm": 12.7
+      },
+      "autoreg": {
+       "model": "H2WKL-S46",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 2236,
+       "chamfer_mm": 30.0,
+       "length_m": 102.93
+      },
+      "pathwise": {
+       "model": "LB1W4-S42",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 1958,
+       "chamfer_mm": 16.3,
+       "length_m": 84.11
+      }
+     },
      "paint_reach": 1.0,
      "n_paths": 6,
      "n_paths_gt": 6,
-     "n_waypoints": 2726,
-     "length_m": 41.45,
-     "length_gt_m": 43.62,
-     "chamfer_mm": 15.2,
-     "bbox_mm": [
-      1011,
-      511,
-      579
-     ],
-     "n_tris": 32038,
-     "K": 1266,
-     "lam": 4,
-     "N": 41,
-     "n_kept": 486,
-     "n_masks_conf": 6,
-     "bytes": 557528
-    },
-    {
-     "name": "748_cube_1001_1407_1004",
-     "category": "cuboids-v2",
-     "scale_mm": 776.1721217165386,
-     "q": 8000.0,
-     "model": "EBW7Q-S42",
-     "stages": true,
-     "inference_ms": 54.3,
-     "paint_reach": 0.992,
-     "n_paths": 6,
-     "n_paths_gt": 6,
-     "n_waypoints": 6046,
-     "length_m": 93.7,
-     "length_gt_m": 101.13,
-     "chamfer_mm": 15.5,
-     "bbox_mm": [
-      1015,
-      1422,
-      1018
-     ],
-     "n_tris": 88650,
-     "K": 1266,
-     "lam": 4,
-     "N": 41,
-     "n_kept": 1025,
-     "n_masks_conf": 6,
-     "bytes": 1251652
-    },
-    {
-     "name": "1769_cube_1001_1020_502",
-     "category": "cuboids-v2",
-     "scale_mm": 776.1721217165386,
-     "q": 8000.0,
-     "model": "EBW7Q-S42",
-     "stages": true,
-     "inference_ms": 66.1,
-     "paint_reach": 0.975,
-     "n_paths": 6,
-     "n_paths_gt": 6,
-     "n_waypoints": 3416,
-     "length_m": 52.5,
-     "length_gt_m": 57.91,
-     "chamfer_mm": 15.2,
-     "bbox_mm": [
-      1011,
-      1031,
-      512
-     ],
-     "n_tris": 44800,
-     "K": 1266,
-     "lam": 4,
-     "N": 41,
-     "n_kept": 681,
-     "n_masks_conf": 6,
-     "bytes": 713608
-    },
-    {
-     "name": "954_cube_1000_1089_1102",
-     "category": "cuboids-v2",
-     "scale_mm": 776.1721217165386,
-     "q": 8000.0,
-     "model": "EBW7Q-S42",
-     "stages": true,
-     "inference_ms": 60.0,
-     "paint_reach": 0.992,
-     "n_paths": 6,
-     "n_paths_gt": 6,
-     "n_waypoints": 5516,
-     "length_m": 85.53,
-     "length_gt_m": 92.09,
-     "chamfer_mm": 16.7,
+     "n_waypoints": 4781,
+     "length_m": 84.65,
+     "length_gt_m": 88.98,
+     "chamfer_mm": 10.4,
      "bbox_mm": [
       1023,
-      1112,
-      1125
+      1060,
+      1118
      ],
-     "n_tris": 81982,
-     "K": 1266,
+     "n_tris": 73598,
+     "K": 999,
      "lam": 4,
-     "N": 41,
-     "n_kept": 1031,
+     "N": 6,
+     "n_kept": 778,
      "n_masks_conf": 6,
-     "bytes": 1166964
+     "bytes": 1159792
     },
     {
-     "name": "1152_cube_1000_682_1229",
+     "name": "167_cube_1001_1459_988",
      "category": "cuboids-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "EBW7Q-S42",
+     "model": "O5OQ1-S80",
      "stages": true,
-     "inference_ms": 56.8,
+     "inference_ms": 86.5,
+     "methods": {
+      "segwise": {
+       "model": "WZLHU-S29",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 4951,
+       "chamfer_mm": 22.5,
+       "length_m": 87.63
+      },
+      "pointwise": {
+       "model": "QQGMV-S82",
+       "ordered": false,
+       "n_paths": 6,
+       "n_waypoints": 3000,
+       "chamfer_mm": 13.9
+      },
+      "autoreg": {
+       "model": "H2WKL-S46",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 2652,
+       "chamfer_mm": 28.2,
+       "length_m": 121.51
+      },
+      "pathwise": {
+       "model": "LB1W4-S42",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 2284,
+       "chamfer_mm": 17.9,
+       "length_m": 95.81
+      }
+     },
      "paint_reach": 1.0,
      "n_paths": 6,
      "n_paths_gt": 6,
-     "n_waypoints": 4806,
-     "length_m": 73.77,
-     "length_gt_m": 77.19,
-     "chamfer_mm": 18.5,
+     "n_waypoints": 5511,
+     "length_m": 97.99,
+     "length_gt_m": 104.0,
+     "chamfer_mm": 13.1,
+     "bbox_mm": [
+      1016,
+      1474,
+      1004
+     ],
+     "n_tris": 69266,
+     "K": 999,
+     "lam": 4,
+     "N": 6,
+     "n_kept": 800,
+     "n_masks_conf": 6,
+     "bytes": 1140756
+    },
+    {
+     "name": "2299_cube_1001_1182_672",
+     "category": "cuboids-v2",
+     "scale_mm": 776.1721217165386,
+     "q": 8000.0,
+     "model": "O5OQ1-S80",
+     "stages": true,
+     "inference_ms": 52.8,
+     "methods": {
+      "segwise": {
+       "model": "WZLHU-S29",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 3951,
+       "chamfer_mm": 15.0,
+       "length_m": 69.83
+      },
+      "pointwise": {
+       "model": "QQGMV-S82",
+       "ordered": false,
+       "n_paths": 6,
+       "n_waypoints": 3000,
+       "chamfer_mm": 12.7
+      },
+      "autoreg": {
+       "model": "H2WKL-S46",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 1800,
+       "chamfer_mm": 29.7,
+       "length_m": 83.04
+      },
+      "pathwise": {
+       "model": "LB1W4-S42",
+       "ordered": true,
+       "n_paths": 6,
+       "n_waypoints": 1640,
+       "chamfer_mm": 23.3,
+       "length_m": 65.65
+      }
+     },
+     "paint_reach": 0.99,
+     "n_paths": 6,
+     "n_paths_gt": 6,
+     "n_waypoints": 3911,
+     "length_m": 68.94,
+     "length_gt_m": 74.88,
+     "chamfer_mm": 15.4,
      "bbox_mm": [
       1013,
-      694,
-      1242
+      1194,
+      685
      ],
-     "n_tris": 66562,
-     "K": 1266,
+     "n_tris": 64616,
+     "K": 999,
      "lam": 4,
-     "N": 41,
-     "n_kept": 871,
+     "N": 6,
+     "n_kept": 692,
      "n_masks_conf": 6,
-     "bytes": 981108
+     "bytes": 1022200
     }
    ]
   },
@@ -246,6 +512,39 @@
      "model": "WM4RT-S82",
      "stages": true,
      "inference_ms": 45.9,
+     "methods": {
+      "segwise": {
+       "model": "X2O41-S81",
+       "ordered": true,
+       "n_paths": 14,
+       "n_waypoints": 2239,
+       "chamfer_mm": 16.9,
+       "length_m": 43.72
+      },
+      "pointwise": {
+       "model": "C8ERQ-S27",
+       "ordered": false,
+       "n_paths": 13,
+       "n_waypoints": 1350,
+       "chamfer_mm": 19.2
+      },
+      "autoreg": {
+       "model": "VY9HX-S47",
+       "ordered": true,
+       "n_paths": 14,
+       "n_waypoints": 812,
+       "chamfer_mm": 27.7,
+       "length_m": 41.18
+      },
+      "pathwise": {
+       "model": "U5W6W-S42",
+       "ordered": true,
+       "n_paths": 14,
+       "n_waypoints": 902,
+       "chamfer_mm": 35.4,
+       "length_m": 41.98
+      }
+     },
      "paint_reach": 1.0,
      "n_paths": 14,
      "n_paths_gt": 14,
@@ -264,23 +563,57 @@
      "N": 22,
      "n_kept": 342,
      "n_masks_conf": 14,
-     "bytes": 514520
+     "bytes": 584512,
+     "tag": "figure"
     },
     {
      "name": "101_wr1fr_1",
      "category": "windows-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "WM4RT-S82",
+     "model": "GZ9WH-S52",
      "stages": true,
      "inference_ms": 50.1,
-     "paint_reach": 0.999,
+     "methods": {
+      "segwise": {
+       "model": "X2O41-S81",
+       "ordered": true,
+       "n_paths": 14,
+       "n_waypoints": 1074,
+       "chamfer_mm": 12.5,
+       "length_m": 18.29
+      },
+      "pointwise": {
+       "model": "C8ERQ-S27",
+       "ordered": false,
+       "n_paths": 15,
+       "n_waypoints": 1350,
+       "chamfer_mm": 14.3
+      },
+      "autoreg": {
+       "model": "VY9HX-S47",
+       "ordered": true,
+       "n_paths": 14,
+       "n_waypoints": 392,
+       "chamfer_mm": 20.2,
+       "length_m": 17.78
+      },
+      "pathwise": {
+       "model": "U5W6W-S42",
+       "ordered": true,
+       "n_paths": 15,
+       "n_waypoints": 476,
+       "chamfer_mm": 29.9,
+       "length_m": 18.4
+      }
+     },
+     "paint_reach": 1.0,
      "n_paths": 14,
      "n_paths_gt": 14,
-     "n_waypoints": 1069,
-     "length_m": 18.29,
+     "n_waypoints": 1064,
+     "length_m": 18.16,
      "length_gt_m": 19.6,
-     "chamfer_mm": 11.9,
+     "chamfer_mm": 12.2,
      "bbox_mm": [
       46,
       701,
@@ -290,37 +623,193 @@
      "K": 449,
      "lam": 4,
      "N": 22,
-     "n_kept": 190,
+     "n_kept": 189,
      "n_masks_conf": 14,
-     "bytes": 240976
+     "bytes": 284740,
+     "tag": "robot"
     },
     {
-     "name": "355_wr1fr_1",
+     "name": "445_wr1fr_1",
      "category": "windows-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
      "model": "WM4RT-S82",
      "stages": true,
-     "inference_ms": 46.9,
-     "paint_reach": 1.0,
-     "n_paths": 16,
-     "n_paths_gt": 16,
-     "n_waypoints": 1436,
-     "length_m": 25.95,
-     "length_gt_m": 28.03,
-     "chamfer_mm": 15.5,
+     "inference_ms": 47.0,
+     "methods": {
+      "segwise": {
+       "model": "X2O41-S81",
+       "ordered": true,
+       "n_paths": 14,
+       "n_waypoints": 1664,
+       "chamfer_mm": 15.6,
+       "length_m": 31.46
+      },
+      "pointwise": {
+       "model": "C8ERQ-S27",
+       "ordered": false,
+       "n_paths": 14,
+       "n_waypoints": 1350,
+       "chamfer_mm": 13.4
+      },
+      "autoreg": {
+       "model": "VY9HX-S47",
+       "ordered": true,
+       "n_paths": 14,
+       "n_waypoints": 608,
+       "chamfer_mm": 24.4,
+       "length_m": 30.1
+      },
+      "pathwise": {
+       "model": "U5W6W-S42",
+       "ordered": true,
+       "n_paths": 15,
+       "n_waypoints": 756,
+       "chamfer_mm": 30.6,
+       "length_m": 32.64
+      }
+     },
+     "paint_reach": 0.999,
+     "n_paths": 14,
+     "n_paths_gt": 14,
+     "n_waypoints": 1674,
+     "length_m": 31.62,
+     "length_gt_m": 34.09,
+     "chamfer_mm": 15.4,
      "bbox_mm": [
-      46,
-      1146,
-      1026
+      49,
+      1304,
+      1734
      ],
-     "n_tris": 17974,
+     "n_tris": 24984,
      "K": 449,
      "lam": 4,
      "N": 22,
-     "n_kept": 277,
-     "n_masks_conf": 16,
-     "bytes": 295068
+     "n_kept": 312,
+     "n_masks_conf": 14,
+     "bytes": 435736
+    },
+    {
+     "name": "170_wr1fr_1",
+     "category": "windows-v2",
+     "scale_mm": 776.1721217165386,
+     "q": 8000.0,
+     "model": "WM4RT-S82",
+     "stages": true,
+     "inference_ms": 50.3,
+     "methods": {
+      "segwise": {
+       "model": "X2O41-S81",
+       "ordered": true,
+       "n_paths": 10,
+       "n_waypoints": 610,
+       "chamfer_mm": 13.9,
+       "length_m": 10.37
+      },
+      "pointwise": {
+       "model": "C8ERQ-S27",
+       "ordered": false,
+       "n_paths": 10,
+       "n_waypoints": 1350,
+       "chamfer_mm": 10.3
+      },
+      "autoreg": {
+       "model": "VY9HX-S47",
+       "ordered": true,
+       "n_paths": 10,
+       "n_waypoints": 240,
+       "chamfer_mm": 19.1,
+       "length_m": 10.69
+      },
+      "pathwise": {
+       "model": "U5W6W-S42",
+       "ordered": true,
+       "n_paths": 10,
+       "n_waypoints": 242,
+       "chamfer_mm": 32.0,
+       "length_m": 10.45
+      }
+     },
+     "paint_reach": 1.0,
+     "n_paths": 10,
+     "n_paths_gt": 10,
+     "n_waypoints": 595,
+     "length_m": 10.07,
+     "length_gt_m": 11.45,
+     "chamfer_mm": 12.9,
+     "bbox_mm": [
+      44,
+      829,
+      534
+     ],
+     "n_tris": 9806,
+     "K": 449,
+     "lam": 4,
+     "N": 22,
+     "n_kept": 117,
+     "n_masks_conf": 10,
+     "bytes": 218864
+    },
+    {
+     "name": "855_wr1fr_1",
+     "category": "windows-v2",
+     "scale_mm": 776.1721217165386,
+     "q": 8000.0,
+     "model": "WM4RT-S82",
+     "stages": true,
+     "inference_ms": 50.2,
+     "methods": {
+      "segwise": {
+       "model": "X2O41-S81",
+       "ordered": true,
+       "n_paths": 7,
+       "n_waypoints": 912,
+       "chamfer_mm": 21.7,
+       "length_m": 17.78
+      },
+      "pointwise": {
+       "model": "C8ERQ-S27",
+       "ordered": false,
+       "n_paths": 7,
+       "n_waypoints": 1350,
+       "chamfer_mm": 20.7
+      },
+      "autoreg": {
+       "model": "VY9HX-S47",
+       "ordered": true,
+       "n_paths": 7,
+       "n_waypoints": 368,
+       "chamfer_mm": 23.2,
+       "length_m": 18.55
+      },
+      "pathwise": {
+       "model": "U5W6W-S42",
+       "ordered": true,
+       "n_paths": 9,
+       "n_waypoints": 472,
+       "chamfer_mm": 50.1,
+       "length_m": 21.29
+      }
+     },
+     "paint_reach": 0.997,
+     "n_paths": 7,
+     "n_paths_gt": 7,
+     "n_waypoints": 922,
+     "length_m": 17.98,
+     "length_gt_m": 19.27,
+     "chamfer_mm": 18.8,
+     "bbox_mm": [
+      45,
+      2020,
+      510
+     ],
+     "n_tris": 13454,
+     "K": 449,
+     "lam": 4,
+     "N": 22,
+     "n_kept": 187,
+     "n_masks_conf": 7,
+     "bytes": 275168
     },
     {
      "name": "889_wr1fr_1",
@@ -330,6 +819,39 @@
      "model": "WM4RT-S82",
      "stages": true,
      "inference_ms": 47.5,
+     "methods": {
+      "segwise": {
+       "model": "X2O41-S81",
+       "ordered": true,
+       "n_paths": 7,
+       "n_waypoints": 1602,
+       "chamfer_mm": 14.0,
+       "length_m": 32.44
+      },
+      "pointwise": {
+       "model": "C8ERQ-S27",
+       "ordered": false,
+       "n_paths": 7,
+       "n_waypoints": 1350,
+       "chamfer_mm": 17.5
+      },
+      "autoreg": {
+       "model": "VY9HX-S47",
+       "ordered": true,
+       "n_paths": 7,
+       "n_waypoints": 564,
+       "chamfer_mm": 76.1,
+       "length_m": 29.21
+      },
+      "pathwise": {
+       "model": "U5W6W-S42",
+       "ordered": true,
+       "n_paths": 7,
+       "n_waypoints": 679,
+       "chamfer_mm": 33.9,
+       "length_m": 35.6
+      }
+     },
      "paint_reach": 1.0,
      "n_paths": 7,
      "n_paths_gt": 7,
@@ -348,119 +870,129 @@
      "N": 22,
      "n_kept": 291,
      "n_masks_conf": 7,
-     "bytes": 401700
+     "bytes": 457284
     },
     {
-     "name": "985_wr1fr_1",
+     "name": "201_wr1fr_1",
      "category": "windows-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
      "model": "WM4RT-S82",
      "stages": true,
-     "inference_ms": 48.1,
-     "paint_reach": 0.998,
-     "n_paths": 14,
-     "n_paths_gt": 14,
-     "n_waypoints": 1634,
-     "length_m": 30.52,
-     "length_gt_m": 34.05,
-     "chamfer_mm": 17.1,
-     "bbox_mm": [
-      51,
-      2236,
-      766
-     ],
-     "n_tris": 26682,
-     "K": 449,
-     "lam": 4,
-     "N": 22,
-     "n_kept": 293,
-     "n_masks_conf": 14,
-     "bytes": 395976
-    },
-    {
-     "name": "48_wr1fr_1",
-     "category": "windows-v2",
-     "scale_mm": 776.1721217165386,
-     "q": 8000.0,
-     "model": "WM4RT-S82",
-     "stages": true,
-     "inference_ms": 47.9,
-     "paint_reach": 0.997,
-     "n_paths": 7,
-     "n_paths_gt": 7,
-     "n_waypoints": 1052,
-     "length_m": 20.71,
-     "length_gt_m": 21.8,
-     "chamfer_mm": 15.5,
-     "bbox_mm": [
-      46,
-      586,
-      2201
-     ],
-     "n_tris": 14814,
-     "K": 449,
-     "lam": 4,
-     "N": 22,
-     "n_kept": 193,
-     "n_masks_conf": 7,
-     "bytes": 251644
-    },
-    {
-     "name": "387_wr1fr_1",
-     "category": "windows-v2",
-     "scale_mm": 776.1721217165386,
-     "q": 8000.0,
-     "model": "WM4RT-S82",
-     "stages": true,
-     "inference_ms": 46.9,
+     "inference_ms": 46.8,
+     "methods": {
+      "segwise": {
+       "model": "X2O41-S81",
+       "ordered": true,
+       "n_paths": 22,
+       "n_waypoints": 1417,
+       "chamfer_mm": 15.2,
+       "length_m": 21.38
+      },
+      "pointwise": {
+       "model": "C8ERQ-S27",
+       "ordered": false,
+       "n_paths": 22,
+       "n_waypoints": 1350,
+       "chamfer_mm": 15.0
+      },
+      "autoreg": {
+       "model": "VY9HX-S47",
+       "ordered": true,
+       "n_paths": 22,
+       "n_waypoints": 552,
+       "chamfer_mm": 18.2,
+       "length_m": 22.85
+      },
+      "pathwise": {
+       "model": "U5W6W-S42",
+       "ordered": true,
+       "n_paths": 22,
+       "n_waypoints": 622,
+       "chamfer_mm": 35.9,
+       "length_m": 21.83
+      }
+     },
      "paint_reach": 1.0,
      "n_paths": 22,
      "n_paths_gt": 22,
-     "n_waypoints": 1827,
-     "length_m": 30.83,
-     "length_gt_m": 34.22,
-     "chamfer_mm": 13.8,
+     "n_waypoints": 1457,
+     "length_m": 21.84,
+     "length_gt_m": 24.45,
+     "chamfer_mm": 16.1,
      "bbox_mm": [
-      52,
-      1222,
-      1152
+      49,
+      889,
+      824
      ],
-     "n_tris": 26874,
+     "n_tris": 17748,
      "K": 449,
      "lam": 4,
      "N": 22,
-     "n_kept": 300,
+     "n_kept": 267,
      "n_masks_conf": 22,
-     "bytes": 401832
+     "bytes": 344724
     },
     {
-     "name": "711_wr1fr_1",
+     "name": "924_wr1fr_1",
      "category": "windows-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
      "model": "WM4RT-S82",
      "stages": true,
      "inference_ms": 46.4,
-     "paint_reach": 0.999,
-     "n_paths": 13,
-     "n_paths_gt": 13,
-     "n_waypoints": 1798,
-     "length_m": 34.98,
-     "length_gt_m": 37.42,
-     "chamfer_mm": 17.1,
+     "methods": {
+      "segwise": {
+       "model": "X2O41-S81",
+       "ordered": true,
+       "n_paths": 10,
+       "n_waypoints": 1415,
+       "chamfer_mm": 12.2,
+       "length_m": 27.38
+      },
+      "pointwise": {
+       "model": "C8ERQ-S27",
+       "ordered": false,
+       "n_paths": 10,
+       "n_waypoints": 1350,
+       "chamfer_mm": 14.7
+      },
+      "autoreg": {
+       "model": "VY9HX-S47",
+       "ordered": true,
+       "n_paths": 10,
+       "n_waypoints": 540,
+       "chamfer_mm": 23.9,
+       "length_m": 27.18
+      },
+      "pathwise": {
+       "model": "U5W6W-S42",
+       "ordered": true,
+       "n_paths": 11,
+       "n_waypoints": 658,
+       "chamfer_mm": 35.9,
+       "length_m": 30.49
+      }
+     },
+     "paint_reach": 0.998,
+     "n_paths": 10,
+     "n_paths_gt": 10,
+     "n_waypoints": 1385,
+     "length_m": 26.7,
+     "length_gt_m": 29.06,
+     "chamfer_mm": 15.6,
      "bbox_mm": [
-      49,
-      1754,
-      1429
+      51,
+      2141,
+      611
      ],
-     "n_tris": 26284,
+     "n_tris": 25688,
      "K": 449,
      "lam": 4,
      "N": 22,
-     "n_kept": 323,
-     "n_masks_conf": 13,
-     "bytes": 395064
+     "n_kept": 242,
+     "n_masks_conf": 10,
+     "bytes": 431724
     }
    ]
   },
@@ -471,228 +1003,533 @@
    "count": 1000,
    "samples": [
     {
-     "name": "box_h750_w500_d260.0_sh1.0_sv1.0",
+     "name": "box_h670_w500_d380.0_sh1.0_sv2.0",
      "category": "shelves-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "EBW7Q-S42",
+     "model": "BKO0J-S83",
      "stages": true,
-     "inference_ms": 50.7,
-     "paint_reach": 1.0,
-     "n_paths": 12,
-     "n_paths_gt": 11,
-     "n_waypoints": 2367,
-     "length_m": 33.75,
-     "length_gt_m": 37.56,
-     "chamfer_mm": 12.7,
-     "bbox_mm": [
-      267,
-      508,
-      758
+     "inference_ms": 53.6,
+     "methods": {
+      "segwise": {
+       "model": "V8C85-S28",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 5522,
+       "chamfer_mm": 9.6,
+       "length_m": 45.16
+      },
+      "pointwise": {
+       "model": "OWMWG-S24",
+       "ordered": false,
+       "n_paths": 17,
+       "n_waypoints": 3800,
+       "chamfer_mm": 8.2
+      },
+      "autoreg": {
+       "model": "YAI8W-S46",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 2240,
+       "chamfer_mm": 14.1,
+       "length_m": 47.6
+      },
+      "pathwise": {
+       "model": "GHFT8-S42",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 2415,
+       "chamfer_mm": 14.4,
+       "length_m": 46.15
+      }
+     },
+     "view": [
+      -0.933,
+      -0.115,
+      0.342
      ],
-     "n_tris": 23516,
-     "K": 1266,
-     "lam": 4,
-     "N": 41,
-     "n_kept": 514,
-     "n_masks_conf": 12,
-     "bytes": 456676
-    },
-    {
-     "name": "box_h275_w500_d200.0_sh2.0_sv1.0",
-     "category": "shelves-v2",
-     "scale_mm": 776.1721217165386,
-     "q": 8000.0,
-     "model": "EBW7Q-S42",
-     "stages": true,
-     "inference_ms": 56.5,
      "paint_reach": 1.0,
      "n_paths": 17,
      "n_paths_gt": 17,
-     "n_waypoints": 1557,
-     "length_m": 17.24,
-     "length_gt_m": 22.62,
-     "chamfer_mm": 13.0,
+     "n_waypoints": 5887,
+     "length_m": 48.18,
+     "length_gt_m": 49.81,
+     "chamfer_mm": 6.5,
      "bbox_mm": [
-      205,
-      505,
-      280
+      387,
+      507,
+      677
      ],
-     "n_tris": 12992,
+     "n_tris": 27548,
      "K": 1266,
      "lam": 4,
      "N": 41,
-     "n_kept": 332,
+     "n_kept": 846,
      "n_masks_conf": 17,
-     "bytes": 324708
+     "bytes": 742684,
+     "tag": "figure"
     },
     {
-     "name": "box_h400_w500_d350.0_sh2.0_sv1.0",
+     "name": "box_h430_w500_d350.0_sh1.0_sv1.0",
      "category": "shelves-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "EBW7Q-S42",
+     "model": "BKO0J-S83",
      "stages": true,
-     "inference_ms": 53.2,
+     "inference_ms": 53.3,
+     "methods": {
+      "segwise": {
+       "model": "V8C85-S28",
+       "ordered": true,
+       "n_paths": 11,
+       "n_waypoints": 3786,
+       "chamfer_mm": 7.9,
+       "length_m": 31.07
+      },
+      "pointwise": {
+       "model": "OWMWG-S24",
+       "ordered": false,
+       "n_paths": 11,
+       "n_waypoints": 3800,
+       "chamfer_mm": 9.1
+      },
+      "autoreg": {
+       "model": "YAI8W-S46",
+       "ordered": true,
+       "n_paths": 11,
+       "n_waypoints": 1400,
+       "chamfer_mm": 14.3,
+       "length_m": 30.37
+      },
+      "pathwise": {
+       "model": "GHFT8-S42",
+       "ordered": true,
+       "n_paths": 11,
+       "n_waypoints": 1574,
+       "chamfer_mm": 16.2,
+       "length_m": 28.75
+      }
+     },
+     "view": [
+      -0.933,
+      -0.115,
+      0.342
+     ],
      "paint_reach": 1.0,
-     "n_paths": 20,
-     "n_paths_gt": 17,
-     "n_waypoints": 2515,
-     "length_m": 31.04,
-     "length_gt_m": 37.13,
-     "chamfer_mm": 13.4,
+     "n_paths": 11,
+     "n_paths_gt": 11,
+     "n_waypoints": 3831,
+     "length_m": 31.55,
+     "length_gt_m": 32.41,
+     "chamfer_mm": 7.0,
      "bbox_mm": [
       359,
       510,
-      410
+      440
      ],
-     "n_tris": 24182,
+     "n_tris": 20832,
      "K": 1266,
      "lam": 4,
      "N": 41,
-     "n_kept": 498,
-     "n_masks_conf": 20,
-     "bytes": 467928
+     "n_kept": 596,
+     "n_masks_conf": 11,
+     "bytes": 585864
     },
     {
-     "name": "box_h450_w500_d160.0_sh2.0_sv1.0",
+     "name": "box_h750_w500_d150.0_sh2.0_sv1.0",
      "category": "shelves-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "EBW7Q-S42",
+     "model": "BKO0J-S83",
      "stages": true,
-     "inference_ms": 53.1,
-     "paint_reach": 1.0,
-     "n_paths": 19,
-     "n_paths_gt": 17,
-     "n_waypoints": 1839,
-     "length_m": 22.74,
-     "length_gt_m": 27.21,
-     "chamfer_mm": 11.9,
-     "bbox_mm": [
-      165,
-      505,
-      455
+     "inference_ms": 63.7,
+     "methods": {
+      "segwise": {
+       "model": "V8C85-S28",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 4157,
+       "chamfer_mm": 8.9,
+       "length_m": 33.97
+      },
+      "pointwise": {
+       "model": "OWMWG-S24",
+       "ordered": false,
+       "n_paths": 17,
+       "n_waypoints": 3800,
+       "chamfer_mm": 8.8
+      },
+      "autoreg": {
+       "model": "YAI8W-S46",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 1868,
+       "chamfer_mm": 13.5,
+       "length_m": 38.41
+      },
+      "pathwise": {
+       "model": "GHFT8-S42",
+       "ordered": true,
+       "n_paths": 18,
+       "n_waypoints": 1908,
+       "chamfer_mm": 11.0,
+       "length_m": 37.87
+      }
+     },
+     "view": [
+      -0.933,
+      -0.115,
+      0.342
      ],
-     "n_tris": 13924,
-     "K": 1266,
-     "lam": 4,
-     "N": 41,
-     "n_kept": 409,
-     "n_masks_conf": 19,
-     "bytes": 340388
-    },
-    {
-     "name": "box_h625_w500_d375.0_sh2.0_sv2.0",
-     "category": "shelves-v2",
-     "scale_mm": 776.1721217165386,
-     "q": 8000.0,
-     "model": "EBW7Q-S42",
-     "stages": true,
-     "inference_ms": 50.8,
-     "paint_reach": 1.0,
-     "n_paths": 29,
-     "n_paths_gt": 29,
-     "n_waypoints": 3819,
-     "length_m": 45.33,
-     "length_gt_m": 57.74,
-     "chamfer_mm": 13.7,
-     "bbox_mm": [
-      388,
-      513,
-      638
-     ],
-     "n_tris": 33352,
-     "K": 1266,
-     "lam": 4,
-     "N": 41,
-     "n_kept": 642,
-     "n_masks_conf": 29,
-     "bytes": 598792
-    },
-    {
-     "name": "box_h500_w500_d275.0_sh1.0_sv2.0",
-     "category": "shelves-v2",
-     "scale_mm": 776.1721217165386,
-     "q": 8000.0,
-     "model": "EBW7Q-S42",
-     "stages": true,
-     "inference_ms": 52.8,
      "paint_reach": 1.0,
      "n_paths": 17,
      "n_paths_gt": 17,
-     "n_waypoints": 2337,
-     "length_m": 30.14,
-     "length_gt_m": 37.41,
-     "chamfer_mm": 11.9,
+     "n_waypoints": 4412,
+     "length_m": 35.82,
+     "length_gt_m": 38.2,
+     "chamfer_mm": 8.0,
      "bbox_mm": [
-      285,
+      158,
+      508,
+      758
+     ],
+     "n_tris": 18388,
+     "K": 1266,
+     "lam": 4,
+     "N": 41,
+     "n_kept": 761,
+     "n_masks_conf": 17,
+     "bytes": 585536
+    },
+    {
+     "name": "box_h325_w500_d150.0_sh2.0_sv1.0",
+     "category": "shelves-v2",
+     "scale_mm": 776.1721217165386,
+     "q": 8000.0,
+     "model": "BKO0J-S83",
+     "stages": true,
+     "inference_ms": 58.5,
+     "methods": {
+      "segwise": {
+       "model": "V8C85-S28",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 2647,
+       "chamfer_mm": 9.0,
+       "length_m": 20.39
+      },
+      "pointwise": {
+       "model": "OWMWG-S24",
+       "ordered": false,
+       "n_paths": 17,
+       "n_waypoints": 3800,
+       "chamfer_mm": 6.9
+      },
+      "autoreg": {
+       "model": "YAI8W-S46",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 1072,
+       "chamfer_mm": 9.8,
+       "length_m": 21.29
+      },
+      "pathwise": {
+       "model": "GHFT8-S42",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 1115,
+       "chamfer_mm": 14.9,
+       "length_m": 19.52
+      }
+     },
+     "view": [
+      -0.933,
+      -0.115,
+      0.342
+     ],
+     "paint_reach": 1.0,
+     "n_paths": 17,
+     "n_paths_gt": 17,
+     "n_waypoints": 2632,
+     "length_m": 20.04,
+     "length_gt_m": 21.97,
+     "chamfer_mm": 7.9,
+     "bbox_mm": [
+      155,
+      505,
+      330
+     ],
+     "n_tris": 12174,
+     "K": 1266,
+     "lam": 4,
+     "N": 41,
+     "n_kept": 546,
+     "n_masks_conf": 17,
+     "bytes": 444492
+    },
+    {
+     "name": "box_h790_w500_d380.0_sh1.0_sv2.0",
+     "category": "shelves-v2",
+     "scale_mm": 776.1721217165386,
+     "q": 8000.0,
+     "model": "BKO0J-S83",
+     "stages": true,
+     "inference_ms": 54.9,
+     "methods": {
+      "segwise": {
+       "model": "V8C85-S28",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 5977,
+       "chamfer_mm": 9.1,
+       "length_m": 49.26
+      },
+      "pointwise": {
+       "model": "OWMWG-S24",
+       "ordered": false,
+       "n_paths": 17,
+       "n_waypoints": 3800,
+       "chamfer_mm": 9.3
+      },
+      "autoreg": {
+       "model": "YAI8W-S46",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 2528,
+       "chamfer_mm": 15.4,
+       "length_m": 53.76
+      },
+      "pathwise": {
+       "model": "GHFT8-S42",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 2594,
+       "chamfer_mm": 12.5,
+       "length_m": 51.93
+      }
+     },
+     "view": [
+      -0.933,
+      -0.115,
+      0.342
+     ],
+     "paint_reach": 1.0,
+     "n_paths": 17,
+     "n_paths_gt": 17,
+     "n_waypoints": 6432,
+     "length_m": 52.93,
+     "length_gt_m": 54.99,
+     "chamfer_mm": 6.8,
+     "bbox_mm": [
+      387,
+      508,
+      798
+     ],
+     "n_tris": 32086,
+     "K": 1266,
+     "lam": 4,
+     "N": 41,
+     "n_kept": 869,
+     "n_masks_conf": 17,
+     "bytes": 814616
+    },
+    {
+     "name": "box_h500_w500_d200.0_sh1.0_sv2.0",
+     "category": "shelves-v2",
+     "scale_mm": 776.1721217165386,
+     "q": 8000.0,
+     "model": "BKO0J-S83",
+     "stages": true,
+     "inference_ms": 53.0,
+     "methods": {
+      "segwise": {
+       "model": "V8C85-S28",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 3622,
+       "chamfer_mm": 9.0,
+       "length_m": 29.05
+      },
+      "pointwise": {
+       "model": "OWMWG-S24",
+       "ordered": false,
+       "n_paths": 17,
+       "n_waypoints": 3800,
+       "chamfer_mm": 7.3
+      },
+      "autoreg": {
+       "model": "YAI8W-S46",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 1412,
+       "chamfer_mm": 14.3,
+       "length_m": 29.62
+      },
+      "pathwise": {
+       "model": "GHFT8-S42",
+       "ordered": true,
+       "n_paths": 17,
+       "n_waypoints": 1588,
+       "chamfer_mm": 13.0,
+       "length_m": 30.43
+      }
+     },
+     "view": [
+      -0.933,
+      -0.115,
+      0.342
+     ],
+     "paint_reach": 1.0,
+     "n_paths": 17,
+     "n_paths_gt": 17,
+     "n_waypoints": 3767,
+     "length_m": 30.23,
+     "length_gt_m": 32.01,
+     "chamfer_mm": 7.4,
+     "bbox_mm": [
+      210,
       510,
       510
      ],
-     "n_tris": 21800,
+     "n_tris": 18628,
      "K": 1266,
      "lam": 4,
      "N": 41,
-     "n_kept": 443,
+     "n_kept": 589,
      "n_masks_conf": 17,
-     "bytes": 438644
+     "bytes": 559488
     },
     {
-     "name": "box_h710_w500_d150.0_sh1.0_sv2.0",
+     "name": "box_h310_w500_d290.0_sh1.0_sv1.0",
      "category": "shelves-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "EBW7Q-S42",
+     "model": "BKO0J-S83",
      "stages": true,
-     "inference_ms": 58.2,
-     "paint_reach": 1.0,
-     "n_paths": 19,
-     "n_paths_gt": 17,
-     "n_waypoints": 2309,
-     "length_m": 30.64,
-     "length_gt_m": 35.97,
-     "chamfer_mm": 12.5,
-     "bbox_mm": [
-      157,
-      507,
-      717
+     "inference_ms": 52.1,
+     "methods": {
+      "segwise": {
+       "model": "V8C85-S28",
+       "ordered": true,
+       "n_paths": 11,
+       "n_waypoints": 2851,
+       "chamfer_mm": 7.0,
+       "length_m": 23.19
+      },
+      "pointwise": {
+       "model": "OWMWG-S24",
+       "ordered": false,
+       "n_paths": 11,
+       "n_waypoints": 3800,
+       "chamfer_mm": 7.1
+      },
+      "autoreg": {
+       "model": "YAI8W-S46",
+       "ordered": true,
+       "n_paths": 11,
+       "n_waypoints": 1068,
+       "chamfer_mm": 14.2,
+       "length_m": 23.02
+      },
+      "pathwise": {
+       "model": "GHFT8-S42",
+       "ordered": true,
+       "n_paths": 11,
+       "n_waypoints": 1159,
+       "chamfer_mm": 17.9,
+       "length_m": 22.52
+      }
+     },
+     "view": [
+      -0.933,
+      -0.115,
+      0.342
      ],
-     "n_tris": 18204,
-     "K": 1266,
-     "lam": 4,
-     "N": 41,
-     "n_kept": 452,
-     "n_masks_conf": 19,
-     "bytes": 397556
-    },
-    {
-     "name": "box_h360_w500_d240.0_sh1.0_sv1.0",
-     "category": "shelves-v2",
-     "scale_mm": 776.1721217165386,
-     "q": 8000.0,
-     "model": "EBW7Q-S42",
-     "stages": true,
-     "inference_ms": 51.5,
      "paint_reach": 1.0,
-     "n_paths": 12,
+     "n_paths": 11,
      "n_paths_gt": 11,
-     "n_waypoints": 1467,
-     "length_m": 19.51,
-     "length_gt_m": 24.53,
-     "chamfer_mm": 13.5,
+     "n_waypoints": 2861,
+     "length_m": 23.28,
+     "length_gt_m": 24.38,
+     "chamfer_mm": 7.2,
      "bbox_mm": [
-      245,
+      295,
       505,
-      365
+      315
      ],
-     "n_tris": 15866,
+     "n_tris": 15908,
      "K": 1266,
      "lam": 4,
      "N": 41,
-     "n_kept": 323,
-     "n_masks_conf": 12,
-     "bytes": 354276
+     "n_kept": 485,
+     "n_masks_conf": 11,
+     "bytes": 492216
+    },
+    {
+     "name": "box_h675_w500_d275.0_sh2.0_sv2.0",
+     "category": "shelves-v2",
+     "scale_mm": 776.1721217165386,
+     "q": 8000.0,
+     "model": "BKO0J-S83",
+     "stages": true,
+     "inference_ms": 52.7,
+     "methods": {
+      "segwise": {
+       "model": "V8C85-S28",
+       "ordered": true,
+       "n_paths": 29,
+       "n_waypoints": 5644,
+       "chamfer_mm": 8.5,
+       "length_m": 43.95
+      },
+      "pointwise": {
+       "model": "OWMWG-S24",
+       "ordered": false,
+       "n_paths": 29,
+       "n_waypoints": 3800,
+       "chamfer_mm": 7.9
+      },
+      "autoreg": {
+       "model": "YAI8W-S46",
+       "ordered": true,
+       "n_paths": 29,
+       "n_waypoints": 2564,
+       "chamfer_mm": 13.0,
+       "length_m": 51.13
+      },
+      "pathwise": {
+       "model": "GHFT8-S42",
+       "ordered": true,
+       "n_paths": 29,
+       "n_waypoints": 2612,
+       "chamfer_mm": 11.8,
+       "length_m": 46.96
+      }
+     },
+     "view": [
+      -0.933,
+      -0.115,
+      0.342
+     ],
+     "paint_reach": 1.0,
+     "n_paths": 29,
+     "n_paths_gt": 29,
+     "n_waypoints": 6264,
+     "length_m": 48.55,
+     "length_gt_m": 52.23,
+     "chamfer_mm": 6.7,
+     "bbox_mm": [
+      282,
+      507,
+      682
+     ],
+     "n_tris": 22500,
+     "K": 1266,
+     "lam": 4,
+     "N": 41,
+     "n_kept": 916,
+     "n_masks_conf": 29,
+     "bytes": 704732
     }
    ]
   },
@@ -703,186 +1540,799 @@
    "count": 88,
    "samples": [
     {
-     "name": "berardicl013",
-     "category": "containers-v2",
-     "scale_mm": 776.1721217165386,
-     "q": 8000.0,
-     "model": "TNE34-S42",
-     "stages": false,
-     "paint_reach": 0.919,
-     "n_paths": 17,
-     "n_paths_gt": 15,
-     "n_waypoints": 3267,
-     "length_m": 53.13,
-     "length_gt_m": 73.41,
-     "chamfer_mm": 46.9,
-     "bbox_mm": [
-      1251,
-      860,
-      1291
-     ],
-     "n_tris": 74982,
-     "bytes": 971036
-    },
-    {
-     "name": "spcevavdrfv",
-     "category": "containers-v2",
-     "scale_mm": 776.1721217165386,
-     "q": 8000.0,
-     "model": "TNE34-S42",
-     "stages": false,
-     "paint_reach": 0.948,
-     "n_paths": 8,
-     "n_paths_gt": 13,
-     "n_waypoints": 2333,
-     "length_m": 38.98,
-     "length_gt_m": 40.25,
-     "chamfer_mm": 47.1,
-     "bbox_mm": [
-      609,
-      863,
-      1338
-     ],
-     "n_tris": 76118,
-     "bytes": 939620
-    },
-    {
-     "name": "sptbvcl5",
-     "category": "containers-v2",
-     "scale_mm": 776.1721217165386,
-     "q": 8000.0,
-     "model": "TNE34-S42",
-     "stages": false,
-     "paint_reach": 0.979,
-     "n_paths": 12,
-     "n_paths_gt": 15,
-     "n_waypoints": 1982,
-     "length_m": 30.29,
-     "length_gt_m": 38.31,
-     "chamfer_mm": 46.3,
-     "bbox_mm": [
-      941,
-      753,
-      940
-     ],
-     "n_tris": 57208,
-     "bytes": 725928
-    },
-    {
      "name": "tiberinacl7ngi",
      "category": "containers-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "TNE34-S42",
-     "stages": false,
-     "paint_reach": 0.93,
+     "model": "U1MIP-S82",
+     "stages": true,
+     "inference_ms": 52.3,
+     "methods": {
+      "segwise": {
+       "model": "BVDZ5-S29",
+       "ordered": true,
+       "n_paths": 13,
+       "n_waypoints": 4003,
+       "chamfer_mm": 42.7,
+       "length_m": 68.83
+      },
+      "pointwise": {
+       "model": "73ECH-S81",
+       "ordered": false,
+       "n_paths": 15,
+       "n_waypoints": 4000,
+       "chamfer_mm": 38.3
+      },
+      "autoreg": {
+       "model": "ADMJF-S46",
+       "ordered": true,
+       "n_paths": 15,
+       "n_waypoints": 4268,
+       "chamfer_mm": 70.3,
+       "length_m": 222.37
+      },
+      "pathwise": {
+       "model": "RW21Y-S42",
+       "ordered": true,
+       "n_paths": 13,
+       "n_waypoints": 2558,
+       "chamfer_mm": 57.2,
+       "length_m": 82.15
+      }
+     },
+     "view": [
+      -0.738,
+      -0.091,
+      0.669
+     ],
+     "paint_reach": 0.986,
      "n_paths": 15,
      "n_paths_gt": 15,
-     "n_waypoints": 4615,
-     "length_m": 77.77,
-     "length_gt_m": 98.24,
-     "chamfer_mm": 48.2,
+     "n_waypoints": 5270,
+     "length_m": 89.51,
+     "length_gt_m": 102.71,
+     "chamfer_mm": 44.1,
      "bbox_mm": [
       1337,
       1666,
       1341
      ],
      "n_tris": 81392,
-     "bytes": 1079872
-    },
-    {
-     "name": "autogrupmpt001",
-     "category": "containers-v2",
-     "scale_mm": 776.1721217165386,
-     "q": 8000.0,
-     "model": "TNE34-S42",
-     "stages": false,
-     "paint_reach": 0.921,
-     "n_paths": 26,
-     "n_paths_gt": 28,
-     "n_waypoints": 2441,
-     "length_m": 37.09,
-     "length_gt_m": 54.73,
-     "chamfer_mm": 65.3,
-     "bbox_mm": [
-      1512,
-      1068,
-      1548
-     ],
-     "n_tris": 76444,
-     "bytes": 958504
+     "K": 1333,
+     "lam": 4,
+     "N": 33,
+     "n_kept": 1158,
+     "n_masks_conf": 15,
+     "bytes": 1349488,
+     "tag": "figure"
     },
     {
      "name": "spbutticl022v1",
      "category": "containers-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "TNE34-S42",
-     "stages": false,
-     "paint_reach": 0.959,
-     "n_paths": 13,
+     "model": "U1MIP-S82",
+     "stages": true,
+     "inference_ms": 51.8,
+     "methods": {
+      "segwise": {
+       "model": "BVDZ5-S29",
+       "ordered": true,
+       "n_paths": 14,
+       "n_waypoints": 2379,
+       "chamfer_mm": 46.7,
+       "length_m": 37.48
+      },
+      "pointwise": {
+       "model": "73ECH-S81",
+       "ordered": false,
+       "n_paths": 13,
+       "n_waypoints": 4000,
+       "chamfer_mm": 38.6
+      },
+      "autoreg": {
+       "model": "ADMJF-S46",
+       "ordered": true,
+       "n_paths": 14,
+       "n_waypoints": 2676,
+       "chamfer_mm": 51.1,
+       "length_m": 112.19
+      },
+      "pathwise": {
+       "model": "RW21Y-S42",
+       "ordered": true,
+       "n_paths": 16,
+       "n_waypoints": 1570,
+       "chamfer_mm": 53.6,
+       "length_m": 45.75
+      }
+     },
+     "view": [
+      -0.738,
+      -0.091,
+      0.669
+     ],
+     "paint_reach": 0.956,
+     "n_paths": 15,
      "n_paths_gt": 14,
-     "n_waypoints": 2438,
-     "length_m": 37.75,
-     "length_gt_m": 56.51,
-     "chamfer_mm": 40.6,
+     "n_waypoints": 2420,
+     "length_m": 38.03,
+     "length_gt_m": 59.23,
+     "chamfer_mm": 46.2,
      "bbox_mm": [
       1075,
       869,
       1077
      ],
      "n_tris": 69604,
-     "bytes": 884792
+     "K": 1333,
+     "lam": 4,
+     "N": 33,
+     "n_kept": 995,
+     "n_masks_conf": 15,
+     "bytes": 1107408
+    },
+    {
+     "name": "bieffebicl089v1",
+     "category": "containers-v2",
+     "scale_mm": 776.1721217165386,
+     "q": 8000.0,
+     "model": "U1MIP-S82",
+     "stages": true,
+     "inference_ms": 52.5,
+     "methods": {
+      "segwise": {
+       "model": "BVDZ5-S29",
+       "ordered": true,
+       "n_paths": 13,
+       "n_waypoints": 3878,
+       "chamfer_mm": 90.2,
+       "length_m": 66.42
+      },
+      "pointwise": {
+       "model": "73ECH-S81",
+       "ordered": false,
+       "n_paths": 12,
+       "n_waypoints": 4000,
+       "chamfer_mm": 69.4
+      },
+      "autoreg": {
+       "model": "ADMJF-S46",
+       "ordered": true,
+       "n_paths": 12,
+       "n_waypoints": 3264,
+       "chamfer_mm": 130.5,
+       "length_m": 169.0
+      },
+      "pathwise": {
+       "model": "RW21Y-S42",
+       "ordered": true,
+       "n_paths": 13,
+       "n_waypoints": 2985,
+       "chamfer_mm": 86.3,
+       "length_m": 97.99
+      }
+     },
+     "view": [
+      -0.738,
+      -0.091,
+      0.669
+     ],
+     "paint_reach": 0.741,
+     "n_paths": 13,
+     "n_paths_gt": 12,
+     "n_waypoints": 4663,
+     "length_m": 79.15,
+     "length_gt_m": 120.9,
+     "chamfer_mm": 78.7,
+     "bbox_mm": [
+      1230,
+      2021,
+      1361
+     ],
+     "n_tris": 68068,
+     "K": 1333,
+     "lam": 4,
+     "N": 33,
+     "n_kept": 1243,
+     "n_masks_conf": 13,
+     "bytes": 1192340
+    },
+    {
+     "name": "giorgettipcsv1",
+     "category": "containers-v2",
+     "scale_mm": 776.1721217165386,
+     "q": 8000.0,
+     "model": "U1MIP-S82",
+     "stages": true,
+     "inference_ms": 54.5,
+     "methods": {
+      "segwise": {
+       "model": "BVDZ5-S29",
+       "ordered": true,
+       "n_paths": 15,
+       "n_waypoints": 3185,
+       "chamfer_mm": 61.0,
+       "length_m": 50.69
+      },
+      "pointwise": {
+       "model": "73ECH-S81",
+       "ordered": false,
+       "n_paths": 20,
+       "n_waypoints": 4000,
+       "chamfer_mm": 50.4
+      },
+      "autoreg": {
+       "model": "ADMJF-S46",
+       "ordered": true,
+       "n_paths": 23,
+       "n_waypoints": 4944,
+       "chamfer_mm": 78.6,
+       "length_m": 320.82
+      },
+      "pathwise": {
+       "model": "RW21Y-S42",
+       "ordered": true,
+       "n_paths": 16,
+       "n_waypoints": 1731,
+       "chamfer_mm": 70.7,
+       "length_m": 51.85
+      }
+     },
+     "view": [
+      -0.738,
+      -0.091,
+      -0.669
+     ],
+     "paint_reach": 0.872,
+     "n_paths": 18,
+     "n_paths_gt": 23,
+     "n_waypoints": 3178,
+     "length_m": 50.88,
+     "length_gt_m": 80.68,
+     "chamfer_mm": 62.3,
+     "bbox_mm": [
+      1514,
+      870,
+      1525
+     ],
+     "n_tris": 51012,
+     "K": 1333,
+     "lam": 4,
+     "N": 33,
+     "n_kept": 1145,
+     "n_masks_conf": 21,
+     "bytes": 964484
+    },
+    {
+     "name": "spbrembocr3v",
+     "category": "containers-v2",
+     "scale_mm": 776.1721217165386,
+     "q": 8000.0,
+     "model": "U1MIP-S82",
+     "stages": true,
+     "inference_ms": 51.3,
+     "methods": {
+      "segwise": {
+       "model": "BVDZ5-S29",
+       "ordered": true,
+       "n_paths": 14,
+       "n_waypoints": 3214,
+       "chamfer_mm": 44.4,
+       "length_m": 52.81
+      },
+      "pointwise": {
+       "model": "73ECH-S81",
+       "ordered": false,
+       "n_paths": 12,
+       "n_waypoints": 4000,
+       "chamfer_mm": 40.0
+      },
+      "autoreg": {
+       "model": "ADMJF-S46",
+       "ordered": true,
+       "n_paths": 13,
+       "n_waypoints": 3200,
+       "chamfer_mm": 64.5,
+       "length_m": 158.77
+      },
+      "pathwise": {
+       "model": "RW21Y-S42",
+       "ordered": true,
+       "n_paths": 16,
+       "n_waypoints": 1787,
+       "chamfer_mm": 58.1,
+       "length_m": 49.37
+      }
+     },
+     "view": [
+      -0.92,
+      -0.113,
+      0.375
+     ],
+     "paint_reach": 0.891,
+     "n_paths": 13,
+     "n_paths_gt": 13,
+     "n_waypoints": 3258,
+     "length_m": 53.12,
+     "length_gt_m": 64.95,
+     "chamfer_mm": 42.8,
+     "bbox_mm": [
+      1122,
+      1100,
+      1260
+     ],
+     "n_tris": 68368,
+     "K": 1333,
+     "lam": 4,
+     "N": 33,
+     "n_kept": 1080,
+     "n_masks_conf": 13,
+     "bytes": 1118064
     },
     {
      "name": "spoegcr3gv",
      "category": "containers-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "TNE34-S42",
-     "stages": false,
-     "paint_reach": 0.944,
+     "model": "U1MIP-S82",
+     "stages": true,
+     "inference_ms": 65.7,
+     "methods": {
+      "segwise": {
+       "model": "BVDZ5-S29",
+       "ordered": true,
+       "n_paths": 11,
+       "n_waypoints": 2736,
+       "chamfer_mm": 46.5,
+       "length_m": 45.33
+      },
+      "pointwise": {
+       "model": "73ECH-S81",
+       "ordered": false,
+       "n_paths": 12,
+       "n_waypoints": 4000,
+       "chamfer_mm": 40.7
+      },
+      "autoreg": {
+       "model": "ADMJF-S46",
+       "ordered": true,
+       "n_paths": 13,
+       "n_waypoints": 2360,
+       "chamfer_mm": 60.7,
+       "length_m": 123.13
+      },
+      "pathwise": {
+       "model": "RW21Y-S42",
+       "ordered": true,
+       "n_paths": 13,
+       "n_waypoints": 1127,
+       "chamfer_mm": 52.0,
+       "length_m": 38.01
+      }
+     },
+     "view": [
+      -0.92,
+      -0.113,
+      0.375
+     ],
+     "paint_reach": 0.991,
      "n_paths": 12,
      "n_paths_gt": 13,
-     "n_waypoints": 2672,
-     "length_m": 43.72,
-     "length_gt_m": 50.21,
-     "chamfer_mm": 44.0,
+     "n_waypoints": 3017,
+     "length_m": 49.82,
+     "length_gt_m": 53.26,
+     "chamfer_mm": 46.8,
      "bbox_mm": [
       867,
       855,
       1322
      ],
      "n_tris": 62922,
-     "bytes": 801376
+     "K": 1333,
+     "lam": 4,
+     "N": 33,
+     "n_kept": 893,
+     "n_masks_conf": 12,
+     "bytes": 1028000
     },
     {
-     "name": "tenconicl1lbv1",
+     "name": "sptbvcl5",
      "category": "containers-v2",
      "scale_mm": 776.1721217165386,
      "q": 8000.0,
-     "model": "TNE34-S42",
-     "stages": false,
-     "paint_reach": 0.991,
-     "n_paths": 13,
-     "n_paths_gt": 12,
-     "n_waypoints": 2783,
-     "length_m": 45.31,
-     "length_gt_m": 49.34,
-     "chamfer_mm": 40.8,
-     "bbox_mm": [
-      1025,
-      859,
-      1175
+     "model": "U1MIP-S82",
+     "stages": true,
+     "inference_ms": 51.4,
+     "methods": {
+      "segwise": {
+       "model": "BVDZ5-S29",
+       "ordered": true,
+       "n_paths": 13,
+       "n_waypoints": 2053,
+       "chamfer_mm": 38.0,
+       "length_m": 31.9
+      },
+      "pointwise": {
+       "model": "73ECH-S81",
+       "ordered": false,
+       "n_paths": 13,
+       "n_waypoints": 4000,
+       "chamfer_mm": 33.3
+      },
+      "autoreg": {
+       "model": "ADMJF-S46",
+       "ordered": true,
+       "n_paths": 15,
+       "n_waypoints": 1504,
+       "chamfer_mm": 47.2,
+       "length_m": 68.86
+      },
+      "pathwise": {
+       "model": "RW21Y-S42",
+       "ordered": true,
+       "n_paths": 13,
+       "n_waypoints": 936,
+       "chamfer_mm": 53.9,
+       "length_m": 26.78
+      }
+     },
+     "view": [
+      -0.738,
+      -0.091,
+      0.669
      ],
-     "n_tris": 53934,
-     "bytes": 711168
+     "paint_reach": 0.964,
+     "n_paths": 12,
+     "n_paths_gt": 15,
+     "n_waypoints": 1867,
+     "length_m": 28.38,
+     "length_gt_m": 40.59,
+     "chamfer_mm": 45.8,
+     "bbox_mm": [
+      941,
+      753,
+      940
+     ],
+     "n_tris": 57208,
+     "K": 1333,
+     "lam": 4,
+     "N": 33,
+     "n_kept": 720,
+     "n_masks_conf": 12,
+     "bytes": 927688
+    },
+    {
+     "name": "berardicl013",
+     "category": "containers-v2",
+     "scale_mm": 776.1721217165386,
+     "q": 8000.0,
+     "model": "U1MIP-S82",
+     "stages": true,
+     "inference_ms": 63.6,
+     "methods": {
+      "segwise": {
+       "model": "BVDZ5-S29",
+       "ordered": true,
+       "n_paths": 15,
+       "n_waypoints": 3035,
+       "chamfer_mm": 45.5,
+       "length_m": 50.25
+      },
+      "pointwise": {
+       "model": "73ECH-S81",
+       "ordered": false,
+       "n_paths": 16,
+       "n_waypoints": 4000,
+       "chamfer_mm": 40.5
+      },
+      "autoreg": {
+       "model": "ADMJF-S46",
+       "ordered": true,
+       "n_paths": 15,
+       "n_waypoints": 3544,
+       "chamfer_mm": 70.8,
+       "length_m": 171.23
+      },
+      "pathwise": {
+       "model": "RW21Y-S42",
+       "ordered": true,
+       "n_paths": 16,
+       "n_waypoints": 1521,
+       "chamfer_mm": 70.3,
+       "length_m": 42.98
+      }
+     },
+     "view": [
+      -0.738,
+      -0.091,
+      0.669
+     ],
+     "paint_reach": 0.931,
+     "n_paths": 17,
+     "n_paths_gt": 15,
+     "n_waypoints": 3247,
+     "length_m": 52.74,
+     "length_gt_m": 76.66,
+     "chamfer_mm": 49.1,
+     "bbox_mm": [
+      1251,
+      860,
+      1291
+     ],
+     "n_tris": 74982,
+     "K": 1333,
+     "lam": 4,
+     "N": 33,
+     "n_kept": 968,
+     "n_masks_conf": 17,
+     "bytes": 1204996
     }
    ]
   }
  ],
+ "limits": [
+  {
+   "name": "glomaxvdr002",
+   "category": "containers-v2",
+   "scale_mm": 776.1721217165386,
+   "q": 8000.0,
+   "model": "U1MIP-S82",
+   "stages": true,
+   "inference_ms": 56.0,
+   "methods": {
+    "segwise": {
+     "model": "BVDZ5-S29",
+     "ordered": true,
+     "n_paths": 10,
+     "n_waypoints": 2255,
+     "chamfer_mm": 80.0,
+     "length_m": 37.41
+    },
+    "pointwise": {
+     "model": "73ECH-S81",
+     "ordered": false,
+     "n_paths": 11,
+     "n_waypoints": 4000,
+     "chamfer_mm": 65.1
+    },
+    "autoreg": {
+     "model": "ADMJF-S46",
+     "ordered": true,
+     "n_paths": 11,
+     "n_waypoints": 3308,
+     "chamfer_mm": 88.5,
+     "length_m": 223.69
+    },
+    "pathwise": {
+     "model": "RW21Y-S42",
+     "ordered": true,
+     "n_paths": 16,
+     "n_waypoints": 1751,
+     "chamfer_mm": 104.3,
+     "length_m": 63.23
+    }
+   },
+   "view": [
+    -0.92,
+    -0.113,
+    -0.375
+   ],
+   "paint_reach": 0.482,
+   "n_paths": 8,
+   "n_paths_gt": 11,
+   "n_waypoints": 1513,
+   "length_m": 22.92,
+   "length_gt_m": 59.64,
+   "chamfer_mm": 109.3,
+   "bbox_mm": [
+    561,
+    1353,
+    1294
+   ],
+   "n_tris": 84124,
+   "K": 1333,
+   "lam": 4,
+   "N": 33,
+   "n_kept": 1171,
+   "n_masks_conf": 8,
+   "bytes": 1262528,
+   "note": "Paths wander across both compartments instead of sweeping each one in a regular raster."
+  },
+  {
+   "name": "spspanopt2",
+   "category": "containers-v2",
+   "scale_mm": 776.1721217165386,
+   "q": 8000.0,
+   "model": "U1MIP-S82",
+   "stages": true,
+   "inference_ms": 51.5,
+   "methods": {
+    "segwise": {
+     "model": "BVDZ5-S29",
+     "ordered": true,
+     "n_paths": 14,
+     "n_waypoints": 2064,
+     "chamfer_mm": 142.0,
+     "length_m": 32.04
+    },
+    "pointwise": {
+     "model": "73ECH-S81",
+     "ordered": false,
+     "n_paths": 17,
+     "n_waypoints": 4000,
+     "chamfer_mm": 88.3
+    },
+    "autoreg": {
+     "model": "ADMJF-S46",
+     "ordered": true,
+     "n_paths": 19,
+     "n_waypoints": 2880,
+     "chamfer_mm": 147.5,
+     "length_m": 288.55
+    },
+    "pathwise": {
+     "model": "RW21Y-S42",
+     "ordered": true,
+     "n_paths": 13,
+     "n_waypoints": 2110,
+     "chamfer_mm": 155.6,
+     "length_m": 47.33
+    }
+   },
+   "view": [
+    -0.92,
+    -0.113,
+    0.375
+   ],
+   "paint_reach": 0.393,
+   "n_paths": 12,
+   "n_paths_gt": 19,
+   "n_waypoints": 2012,
+   "length_m": 30.6,
+   "length_gt_m": 102.63,
+   "chamfer_mm": 120.6,
+   "bbox_mm": [
+    1157,
+    1260,
+    1648
+   ],
+   "n_tris": 85766,
+   "K": 1333,
+   "lam": 4,
+   "N": 33,
+   "n_kept": 1300,
+   "n_masks_conf": 14,
+   "bytes": 1300616,
+   "note": "The expert sweeps every wall in a regular raster. The predicted paths are irregular and far fewer."
+  },
+  {
+   "name": "267_wr1fr_1",
+   "category": "windows-v2",
+   "scale_mm": 776.1721217165386,
+   "q": 8000.0,
+   "model": "WM4RT-S82",
+   "stages": true,
+   "inference_ms": 48.0,
+   "methods": {
+    "segwise": {
+     "model": "X2O41-S81",
+     "ordered": true,
+     "n_paths": 10,
+     "n_waypoints": 755,
+     "chamfer_mm": 21.3,
+     "length_m": 13.44
+    },
+    "pointwise": {
+     "model": "C8ERQ-S27",
+     "ordered": false,
+     "n_paths": 11,
+     "n_waypoints": 1350,
+     "chamfer_mm": 23.1
+    },
+    "autoreg": {
+     "model": "VY9HX-S47",
+     "ordered": true,
+     "n_paths": 10,
+     "n_waypoints": 296,
+     "chamfer_mm": 22.2,
+     "length_m": 13.87
+    },
+    "pathwise": {
+     "model": "U5W6W-S42",
+     "ordered": true,
+     "n_paths": 11,
+     "n_waypoints": 372,
+     "chamfer_mm": 39.4,
+     "length_m": 16.09
+    }
+   },
+   "paint_reach": 1.0,
+   "n_paths": 13,
+   "n_paths_gt": 10,
+   "n_waypoints": 1083,
+   "length_m": 18.86,
+   "length_gt_m": 14.25,
+   "chamfer_mm": 27.9,
+   "bbox_mm": [
+    45,
+    980,
+    510
+   ],
+   "n_tris": 11488,
+   "K": 449,
+   "lam": 4,
+   "N": 22,
+   "n_kept": 226,
+   "n_masks_conf": 13,
+   "bytes": 250044,
+   "note": "The outer frame is right. Inside the two slots the paths tangle, and three extra ones appear."
+  },
+  {
+   "name": "85_wr1fr_1",
+   "category": "windows-v2",
+   "scale_mm": 776.1721217165386,
+   "q": 8000.0,
+   "model": "WM4RT-S82",
+   "stages": true,
+   "inference_ms": 50.3,
+   "methods": {
+    "segwise": {
+     "model": "X2O41-S81",
+     "ordered": true,
+     "n_paths": 18,
+     "n_waypoints": 983,
+     "chamfer_mm": 21.8,
+     "length_m": 13.73
+    },
+    "pointwise": {
+     "model": "C8ERQ-S27",
+     "ordered": false,
+     "n_paths": 19,
+     "n_waypoints": 1350,
+     "chamfer_mm": 12.4
+    },
+    "autoreg": {
+     "model": "VY9HX-S47",
+     "ordered": true,
+     "n_paths": 18,
+     "n_waypoints": 384,
+     "chamfer_mm": 18.0,
+     "length_m": 14.84
+    },
+    "pathwise": {
+     "model": "U5W6W-S42",
+     "ordered": true,
+     "n_paths": 19,
+     "n_waypoints": 424,
+     "chamfer_mm": 43.5,
+     "length_m": 13.26
+    }
+   },
+   "paint_reach": 0.998,
+   "n_paths": 21,
+   "n_paths_gt": 18,
+   "n_waypoints": 1131,
+   "length_m": 15.3,
+   "length_gt_m": 16.32,
+   "chamfer_mm": 22.6,
+   "bbox_mm": [
+    48,
+    668,
+    783
+   ],
+   "n_tris": 13338,
+   "K": 449,
+   "lam": 4,
+   "N": 22,
+   "n_kept": 230,
+   "n_masks_conf": 21,
+   "bytes": 277584,
+   "note": "Six panes. Some paths run straight across neighbouring panes, and three extra ones appear."
+  }
+ ],
  "story": {
   "category": "windows-v2",
-  "name": "774_wr1fr_1"
+  "name": "101_wr1fr_1"
  }
 }

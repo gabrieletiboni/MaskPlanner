@@ -2,4 +2,4 @@
 name = "maskplanner-site-pipeline"
 version = "0.1.0"
 requires-python = "==3.11.*"
-dependencies = ["torch","numpy<2","scipy","omegaconf","networkx<3.2","tqdm","matplotlib","seaborn","point-cloud-utils","psutil","threadpoolctl","remotezip","trimesh","fast-simplification","scikit-learn","pandas"]
+dependencies = ["torch","numpy<2","scipy","omegaconf","networkx<3.2","tqdm","matplotlib","seaborn","point-cloud-utils","psutil","threadpoolctl","remotezip","trimesh","fast-simplification","scikit-learn","pandas","rtree"]

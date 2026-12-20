@@ -7,7 +7,8 @@ import type { Sample } from './data';
 import { NEUTRAL, pathColor } from './colors';
 
 export type Stage = 'object' | 'cloud' | 'segments' | 'masks' | 'filter' | 'paths';
-export type Source = 'pred' | 'gt';
+/** 'pred' (MaskPlanner), 'gt' (expert), or the key of another method stored with the sample */
+export type Source = string;
 
 export type Hover =
   | { kind: 'segment'; index: number; x: number; y: number }
@@ -45,6 +46,23 @@ const cloudVert = /* glsl */ `
     gl_PointSize = max(1.5, uSize * uScale / -mv.z);
     gl_Position = projectionMatrix * mv;
   }`;
+const dotVert = /* glsl */ `
+  uniform float uSize; uniform float uScale;
+  attribute vec3 color; varying vec3 vColor;
+  void main() {
+    vColor = color;
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    gl_PointSize = max(2.5, uSize * uScale / -mv.z);
+    gl_Position = projectionMatrix * mv;
+  }`;
+const dotFrag = /* glsl */ `
+  uniform float uOpacity; varying vec3 vColor;
+  void main() {
+    float d = length(gl_PointCoord - 0.5);
+    if (d > 0.5) discard;
+    gl_FragColor = vec4(vColor, uOpacity * smoothstep(0.5, 0.4, d));
+    #include <colorspace_fragment>
+  }`;
 const cloudFrag = /* glsl */ `
   uniform vec3 uColor; uniform float uOpacity;
   void main() {
@@ -57,8 +75,10 @@ const cloudFrag = /* glsl */ `
 
 interface PathLayer {
   group: THREE.Group;
-  dim: LineSegments2;
-  bright: LineSegments2;
+  /** ordered output is drawn as lines, an unordered one (point-wise prediction) as points */
+  dim?: LineSegments2;
+  bright?: LineSegments2;
+  points?: THREE.Points;
   /** progress value of every drawn line piece, ascending */
   pieceU: Float32Array;
   /** path id of every drawn line piece */
@@ -94,8 +114,7 @@ export class Viewer {
   private segRemoved?: LineSegments2;
   private segKeptIdx: number[] = [];
   private segRemovedIdx: number[] = [];
-  private pred?: PathLayer;
-  private gt?: PathLayer;
+  private layers = new Map<Source, PathLayer>();
   private gun = new THREE.Group();
   private cone!: THREE.Mesh;
 
@@ -244,12 +263,16 @@ export class Viewer {
           '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uFresh * freshPaint * 0.55;',
         );
     };
+    // Draw order is fixed. Left to three.js, transparent objects are sorted by the depth of their centres, and
+    // from some angles the surface would be drawn after the lines and cover them.
     this.mesh = new THREE.Mesh(g, material);
+    this.mesh.renderOrder = 0;
     this.root.add(this.mesh);
     this.edges = new THREE.LineSegments(
       new THREE.EdgesGeometry(g, 28),
       new THREE.LineBasicMaterial({ color: 0x8792a8, transparent: true, opacity: 0.35 }),
     );
+    this.edges.renderOrder = 1;
     this.root.add(this.edges);
 
     // input point cloud
@@ -270,6 +293,7 @@ export class Viewer {
         },
       }),
     );
+    this.cloud.renderOrder = 1;
     this.root.add(this.cloud);
 
     // segments
@@ -280,13 +304,15 @@ export class Viewer {
       for (let k = 0; k < s.meta.K!; k++) (s.segKept[k] ? this.segKeptIdx : this.segRemovedIdx).push(k);
       this.segKept = this.buildSegments(s.seg, lam, this.segKeptIdx);
       this.segRemoved = this.buildSegments(s.seg, lam, this.segRemovedIdx);
+      this.segKept.renderOrder = this.segRemoved.renderOrder = 2;
       this.root.add(this.segKept, this.segRemoved);
     }
 
     // final paths and the expert reference
-    this.pred = this.buildPaths(s.path, s.pathId, s.pathU);
-    this.gt = this.buildPaths(s.gt, s.gtId, s.gtU);
-    this.root.add(this.pred.group, this.gt.group);
+    this.source = 'pred';
+    this.layers.set('pred', this.buildPaths(s.path, s.pathId, s.pathU));
+    this.layers.set('gt', this.buildPaths(s.gt, s.gtId, s.gtU));
+    for (const l of this.layers.values()) this.root.add(l.group);
 
     this.frame(!this.userTouched);
     this.colorsDirty = true;
@@ -312,17 +338,40 @@ export class Viewer {
   }
 
   setSource(source: Source) {
+    const s = this.sample;
+    if (s && !this.layers.has(source)) {
+      const m = s.methods[source];
+      if (!m) source = 'pred';
+      else {
+        // other methods are built the first time they are shown
+        const layer = this.buildPaths(m.p, m.id, null, s.meta.methods![source].ordered);
+        this.layers.set(source, layer);
+        this.root.add(layer.group);
+      }
+    }
     this.source = source;
-    if (this.mesh && this.sample) {
+    if (this.mesh && s && this.canPlay()) {
       const attr = this.mesh.geometry.getAttribute('aT') as THREE.BufferAttribute;
-      attr.array = source === 'gt' ? this.sample.paintTGt : this.sample.paintT;
+      attr.array = source === 'gt' ? s.paintTGt : s.paintT;
       attr.needsUpdate = true;
     }
+    if (!this.canPlay()) {
+      this.playing = false;
+      this.paintOn = false;
+      this.progress = 1;
+    }
     this.applyProgress();
+    this.onProgress(this.progress, this.playing);
+  }
+
+  /** The spray animation exists for MaskPlanner and the expert paths only. */
+  canPlay() {
+    return this.source === 'pred' || this.source === 'gt';
   }
 
   /** Start the spray-gun animation. */
   play(opts: { loop?: boolean; restart?: boolean } = {}) {
+    if (!this.canPlay()) return;
     this.loop = !!opts.loop;
     if (opts.restart || this.progress >= 1) this.progress = 0;
     this.paintOn = true;
@@ -346,6 +395,7 @@ export class Viewer {
   }
 
   seek(u: number) {
+    if (!this.canPlay()) return;
     this.progress = Math.min(1, Math.max(0, u));
     this.paintOn = true;
     this.applyProgress();
@@ -445,8 +495,9 @@ export class Viewer {
     return line;
   }
 
-  private buildPaths(p: Float32Array, ids: Uint8Array, u: Float32Array): PathLayer {
+  private buildPaths(p: Float32Array, ids: Uint8Array, u: Float32Array | null, ordered = true): PathLayer {
     const n = ids.length;
+    if (!ordered) return this.buildPointSet(p, ids);
     const pos: number[] = [];
     const col: number[] = [];
     const pieceU: number[] = [];
@@ -474,7 +525,7 @@ export class Viewer {
       const az = p[a + 2] - p[a + 5] * LIFT;
       pos.push(ax, ay, az, p[b] - p[b + 3] * LIFT, p[b + 1] - p[b + 4] * LIFT, p[b + 2] - p[b + 5] * LIFT);
       col.push(...shade(i), ...shade(i + 1));
-      pieceU.push(u[i + 1]);
+      pieceU.push(u ? u[i + 1] : 0);
       pieceId.push(ids[i]);
       if (i % tickEvery === 0) {
         tick.push(ax, ay, az, ax - p[a + 3] * 0.085, ay - p[a + 4] * 0.085, az - p[a + 5] * 0.085);
@@ -496,9 +547,53 @@ export class Viewer {
       tg,
       new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4, depthWrite: false }),
     );
+    dim.renderOrder = 2;
+    bright.renderOrder = 3;
+    ticks.renderOrder = 3;
     const group = new THREE.Group();
     group.add(dim, bright, ticks);
     return { group, dim, bright, ticks, pieceU: Float32Array.from(pieceU), pieceId: Uint8Array.from(pieceId) };
+  }
+
+  private buildPointSet(p: Float32Array, ids: Uint8Array): PathLayer {
+    const n = ids.length;
+    const pos = new Float32Array(n * 3);
+    const col = new Float32Array(n * 3);
+    const tick: number[] = [];
+    const tickEvery = Math.max(1, Math.round(n / 900));
+    for (let i = 0; i < n; i++) {
+      const a = i * 6;
+      for (let k = 0; k < 3; k++) pos[i * 3 + k] = p[a + k] - p[a + 3 + k] * LIFT;
+      col.set(pathColor(ids[i]), i * 3);
+      if (i % tickEvery === 0) {
+        tick.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
+        for (let k = 0; k < 3; k++) tick.push(pos[i * 3 + k] - p[a + 3 + k] * 0.085);
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const points = new THREE.Points(
+      g,
+      new THREE.ShaderMaterial({
+        vertexShader: dotVert,
+        fragmentShader: dotFrag,
+        transparent: true,
+        depthWrite: false,
+        uniforms: { uSize: { value: 0.022 }, uScale: { value: 1 }, uOpacity: { value: 1 } },
+      }),
+    );
+    points.frustumCulled = false;
+    const tg = new THREE.BufferGeometry();
+    tg.setAttribute('position', new THREE.Float32BufferAttribute(tick, 3));
+    const ticks = new THREE.LineSegments(
+      tg,
+      new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4, depthWrite: false }),
+    );
+    points.renderOrder = ticks.renderOrder = 3;
+    const group = new THREE.Group();
+    group.add(points, ticks);
+    return { group, points, ticks, pieceU: new Float32Array(0), pieceId: new Uint8Array(0) };
   }
 
   private buildGun() {
@@ -544,9 +639,9 @@ export class Viewer {
         else mat?.dispose();
       });
     };
-    [this.mesh, this.edges, this.cloud, this.segKept, this.segRemoved, this.pred?.group, this.gt?.group].forEach(drop);
+    [this.mesh, this.edges, this.cloud, this.segKept, this.segRemoved, ...[...this.layers.values()].map((l) => l.group)].forEach(drop);
     this.mesh = this.edges = this.cloud = this.segKept = this.segRemoved = undefined;
-    this.pred = this.gt = undefined;
+    this.layers.clear();
     this.lineMaterials = [];
   }
 
@@ -555,13 +650,14 @@ export class Viewer {
   private distance() {
     const fov = (this.camera.fov * Math.PI) / 180;
     const fit = this.radius / Math.sin(fov / 2);
-    return fit * (this.camera.aspect < 1 ? 0.95 / Math.max(0.55, this.camera.aspect) : 1.06);
+    return fit * (this.camera.aspect < 1 ? 0.95 / Math.max(0.55, this.camera.aspect) : 1.1);
   }
 
   private frame(resetDirection: boolean) {
     const d = this.distance();
     if (resetDirection) {
-      this.camera.position.set(0.74, -0.58, 0.34);
+      const [x, y, z] = this.sample?.meta.view ?? [0.74, -0.58, 0.34];
+      this.camera.position.set(x, y, z);
       this.swayPhase = 0;
       this.swayOffset = 0;
     }
@@ -631,6 +727,7 @@ export class Viewer {
     const scale = (size.y * this.renderer.getPixelRatio()) / (2 * Math.tan((this.camera.fov * Math.PI) / 360));
     for (const m of this.lineMaterials) m.resolution.copy(size);
     if (this.cloud) (this.cloud.material as THREE.ShaderMaterial).uniforms.uScale.value = scale;
+    for (const l of this.layers.values()) if (l.points) (l.points.material as THREE.ShaderMaterial).uniforms.uScale.value = scale;
 
     this.renderer.render(this.scene, this.camera);
   };
@@ -661,18 +758,16 @@ export class Viewer {
     }
     this.colorsDirty = false;
 
-    const showPred = this.source === 'pred';
-    const painting = this.paintOn && this.stage === 'paths';
-    for (const [layer, on] of [
-      [this.pred, showPred],
-      [this.gt, !showPred],
-    ] as [PathLayer | undefined, boolean][]) {
-      if (!layer) continue;
-      const o = on ? c.path : 0;
+    const painting = this.paintOn && this.stage === 'paths' && this.canPlay();
+    for (const [key, layer] of this.layers) {
+      const o = key === this.source ? c.path : 0;
       layer.group.visible = o > 0.01;
-      layer.bright.material.opacity = o;
-      layer.dim.material.opacity = o * 0.3;
-      layer.dim.visible = painting;
+      if (layer.bright && layer.dim) {
+        layer.bright.material.opacity = o;
+        layer.dim.material.opacity = o * 0.3;
+        layer.dim.visible = painting;
+      }
+      if (layer.points) (layer.points.material as THREE.ShaderMaterial).uniforms.uOpacity.value = o;
       layer.ticks.visible = this.showTicks;
       (layer.ticks.material as THREE.LineBasicMaterial).opacity = o * 0.45;
     }
@@ -726,13 +821,13 @@ export class Viewer {
   private applyProgress() {
     const s = this.sample;
     if (!s) return;
-    const layer = this.source === 'pred' ? this.pred : this.gt;
-    const u = this.paintOn ? this.progress : 1;
-    for (const l of [this.pred, this.gt]) {
-      if (!l) continue;
-      l.bright.geometry.instanceCount = l === layer ? upperBound(l.pieceU, u) : l.pieceU.length;
+    const u = this.paintOn && this.canPlay() ? this.progress : 1;
+    for (const [key, l] of this.layers) {
+      if (!l.bright) continue;
+      l.bright.geometry.instanceCount = key === this.source && this.canPlay() ? upperBound(l.pieceU, u) : l.pieceU.length;
     }
     this.paintUniforms.uProgress.value = u;
+    if (!this.canPlay()) return;
 
     // spray gun pose
     const p = this.source === 'pred' ? s.path : s.gt;
@@ -785,9 +880,9 @@ export class Viewer {
       return;
     }
     if (this.stage === 'paths') {
-      const layer = this.source === 'pred' ? this.pred : this.gt;
-      const hit = layer ? this.raycaster.intersectObject(layer.bright, false)[0] : undefined;
-      if (hit && hit.faceIndex != null && hit.faceIndex < layer!.bright.geometry.instanceCount) {
+      const layer = this.layers.get(this.source);
+      const hit = layer?.bright ? this.raycaster.intersectObject(layer.bright, false)[0] : undefined;
+      if (hit && hit.faceIndex != null && hit.faceIndex < layer!.bright!.geometry.instanceCount) {
         this.onHover({ kind: 'path', index: layer!.pieceId[hit.faceIndex], source: this.source, x, y });
       } else this.onHover(null);
       return;

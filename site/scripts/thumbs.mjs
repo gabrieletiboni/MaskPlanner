@@ -14,7 +14,8 @@ const browser = await puppeteer.launch({
 });
 const page = await browser.newPage();
 await page.setViewport({ width: 360, height: 360, deviceScaleFactor: 2 });
-for (const c of manifest.categories) {
+const groups = [...manifest.categories, ...(manifest.limits ?? []).map((s) => ({ id: s.category, samples: [s] }))];
+for (const c of groups) {
   for (const s of c.samples) {
     await page.goto(`${BASE}?thumb=${c.id}/${s.name}`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('body[data-ready]');
