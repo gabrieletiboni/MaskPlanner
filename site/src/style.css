@@ -413,15 +413,6 @@ h1 {
   color: var(--text-faint);
 }
 
-.scroll-cue::after {
-  content: '';
-  display: inline-block;
-  width: 1px;
-  height: 22px;
-  margin-left: 12px;
-  vertical-align: middle;
-  background: linear-gradient(var(--text-faint), transparent);
-}
 
 .eyebrow {
   font-family: var(--mono);
