@@ -809,24 +809,6 @@ input[type='range']::-moz-range-thumb {
   object-fit: cover;
 }
 
-.thumbs button {
-  position: relative;
-}
-
-.thumbs button span {
-  position: absolute;
-  left: 6px;
-  bottom: 6px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(11, 13, 17, 0.78);
-  border: 1px solid var(--line-strong);
-  color: var(--text);
-  font-size: 11px;
-  font-weight: 560;
-  line-height: 1.4;
-}
-
 .stats .run {
   font-family: var(--mono);
   font-size: 13px;

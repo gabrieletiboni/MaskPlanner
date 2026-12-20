@@ -62,9 +62,9 @@ const METHODS: Record<string, { name: string; note: string }> = {
     note: 'Predicts every path directly, as one sequence of poses of bounded length.',
   },
 };
-const TAGS: Record<string, { chip: string; title: string }> = {
-  figure: { chip: 'Paper', title: "object of the paper's figure" },
-  robot: { chip: 'Robot', title: 'painted on the real robot' },
+const TAGS: Record<string, { title: string }> = {
+  figure: { title: "object of the paper's figure" },
+  robot: { title: 'painted on the real robot' },
 };
 
 const tooltip = $('tooltip');
@@ -346,9 +346,6 @@ async function initExplorer(manifest: Manifest) {
       img.loading = 'lazy';
       b.append(img);
       if (entry.tag) {
-        const chip = document.createElement('span');
-        chip.textContent = TAGS[entry.tag].chip;
-        b.append(chip);
         b.setAttribute('aria-label', `${singular(category.label)} ${i + 1}, ${TAGS[entry.tag].title}`);
       }
       b.addEventListener('click', () => select(entry));
