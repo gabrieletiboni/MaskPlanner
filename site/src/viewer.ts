@@ -402,6 +402,11 @@ export class Viewer {
     this.onProgress(this.progress, this.playing);
   }
 
+  /** Seconds the spray animation takes from the first waypoint to the last. */
+  setSprayDuration(seconds: number) {
+    this.duration = seconds;
+  }
+
   isPlaying() {
     return this.playing;
   }

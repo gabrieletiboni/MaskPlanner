@@ -66,6 +66,7 @@ const METHODS: Record<string, { name: string; note: string }> = {
 // category in the manifest). Set to true, and uncomment the gallery in index.html, to also offer the other
 // test objects that are exported with the site.
 const SHOW_GALLERY = false;
+const MASKPLANNER_ONLY: Stage[] = ['segments', 'masks', 'filter'];
 const TAGS: Record<string, { title: string }> = {
   figure: { title: "object of the paper's figure" },
   robot: { title: 'painted on the real robot' },
@@ -208,6 +209,7 @@ async function initStory(manifest: Manifest) {
 async function initExplorer(manifest: Manifest) {
   const viewer = new Viewer($('explore-viewer'), { interactive: true, hover: true });
   viewer.setAutoRotate(!reducedMotion);
+  viewer.setSprayDuration(30); // slower than the hero's loop, so the powder can be watched building up
   const tensor = $('explore-tensor');
   const matrix = new MaskMatrix($('explore-matrix'));
   const loading = $('explore-loading');
@@ -234,6 +236,10 @@ async function initExplorer(manifest: Manifest) {
     if (!current) return;
     if (next !== 'pred' && next !== 'gt' && !current.meta.methods?.[next]) next = 'pred';
     source = next;
+    // segments, masks and filtering are MaskPlanner's intermediate outputs: other methods only have input and paths
+    stageButtons.forEach((b) => {
+      b.hidden = source !== 'pred' && MASKPLANNER_ONLY.includes(b.dataset.value as Stage);
+    });
     viewer.reset();
     viewer.setSource(source);
     setSourceUi(source);
@@ -258,9 +264,8 @@ async function initExplorer(manifest: Manifest) {
   function applyStage(next: Stage) {
     if (!current) return;
     if (!current.meta.stages && next !== 'cloud' && next !== 'paths') next = 'paths';
+    if (source !== 'pred' && MASKPLANNER_ONLY.includes(next)) next = 'paths';
     stage = next;
-    // the intermediate outputs belong to MaskPlanner
-    if (stage !== 'paths' && METHODS[source]) applySource('pred');
     viewer.reset();
     viewer.setStage(stage);
     viewer.setHighlightMask(null);
@@ -312,7 +317,6 @@ async function initExplorer(manifest: Manifest) {
     const mine = ++token;
     if (thumbs) [...thumbs.children].forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.name === entry.name)));
     loading.hidden = false;
-    source = 'pred';
     renderStats(entry);
     try {
       const s = await loadSample(entry.category, entry.name);
@@ -327,7 +331,8 @@ async function initExplorer(manifest: Manifest) {
       sourceButtons.forEach((b) => {
         b.hidden = !!METHODS[b.dataset.value!] && !s.meta.methods?.[b.dataset.value!];
       });
-      applySource('pred');
+      // keep the method and view the visitor had chosen
+      applySource(source);
       applyStage(stage);
     } catch {
       if (mine === token) loading.textContent = 'This object could not be loaded. Check your connection and try again.';
